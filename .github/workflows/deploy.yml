@@ -1,0 +1,135 @@
+# CD: deploy the APPROVED model + API to AWS ECS Fargate.
+# Runs after CI succeeded on main (and waits for manual approval of the "production" environment),
+# or manually: Actions -> Deploy to AWS -> Run workflow (enter an older image tag to ROLL BACK).
+name: Deploy to AWS
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Existing image tag (commit SHA) to redeploy = rollback. Leave empty to build the current commit."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+  ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+  ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+  ECS_TASK_FAMILY: ${{ vars.ECS_TASK_FAMILY }}
+  S3_BUCKET: ${{ vars.S3_BUCKET }}
+  API_SECRET_ARN: ${{ vars.API_SECRET_ARN }}
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: production                 # add a required reviewer = manual approval gate
+    env:
+      ROLLBACK_TAG: ${{ github.event.inputs.image_tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest==9.2.0
+
+      - name: Pull approved model + test data from DagsHub (DVC)
+        env:
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          dvc remote modify origin --local access_key_id "$DAGSHUB_TOKEN"
+          dvc remote modify origin --local secret_access_key "$DAGSHUB_TOKEN"
+          dvc pull models/champion data/processed
+
+      - name: Quality gate - champion must pass regression tests (blocks deployment)
+        if: env.ROLLBACK_TAG == ''
+        run: pytest -m regression -v
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push API image (or verify the rollback image exists)
+        id: image
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          if [ -n "$ROLLBACK_TAG" ]; then
+            aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$ROLLBACK_TAG" > /dev/null
+            echo "uri=$REGISTRY/$ECR_REPOSITORY:$ROLLBACK_TAG" >> "$GITHUB_OUTPUT"
+            echo "Rolling back to existing image $ROLLBACK_TAG"
+          else
+            docker build -f docker/Dockerfile.api -t "$REGISTRY/$ECR_REPOSITORY:$SHA" .
+            docker push "$REGISTRY/$ECR_REPOSITORY:$SHA"
+            echo "uri=$REGISTRY/$ECR_REPOSITORY:$SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Store the model package in S3 (artifact storage)
+        if: env.ROLLBACK_TAG == ''
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('models/champion/model_metadata.json'))['model_version'])")
+          aws s3 cp models/champion "s3://$S3_BUCKET/models/v$VERSION/" --recursive
+          echo "Model v$VERSION stored in s3://$S3_BUCKET/models/v$VERSION/"
+
+      - name: Download current task definition
+        run: |
+          aws ecs describe-task-definition --task-definition "$ECS_TASK_FAMILY" --query taskDefinition > task-def.json
+
+      - name: Put the new image into the task definition
+        id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-def.json
+          container-name: api
+          image: ${{ steps.image.outputs.uri }}
+
+      - name: Deploy to ECS (rolling update, waits until healthy; circuit breaker rolls back failures)
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          desired-count: 1
+          wait-for-service-stability: true
+
+      - name: Report the endpoint (health already verified by the ECS container health check)
+        run: |
+          TASK=$(aws ecs list-tasks --cluster "$ECS_CLUSTER" --service-name "$ECS_SERVICE" --desired-status RUNNING --query 'taskArns[0]' --output text)
+          ENI=$(aws ecs describe-tasks --cluster "$ECS_CLUSTER" --tasks "$TASK" --query "tasks[0].attachments[0].details[?name=='networkInterfaceId'].value" --output text)
+          IP=$(aws ec2 describe-network-interfaces --network-interface-ids "$ENI" --query 'NetworkInterfaces[0].Association.PublicIp' --output text)
+          HEALTH=$(aws ecs describe-tasks --cluster "$ECS_CLUSTER" --tasks "$TASK" --query 'tasks[0].healthStatus' --output text)
+          echo "Endpoint: http://$IP:8000  (container health: $HEALTH)"
+          {
+            echo "### Deployed to ECS Fargate"
+            echo "* Endpoint: http://$IP:8000 (reachable only from the AllowedCidr in the security group)"
+            echo "* Image: ${{ steps.image.outputs.uri }}"
+            echo "* Container health: $HEALTH"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$HEALTH" = "HEALTHY"

@@ -1,0 +1,51 @@
+# =====================================================================
+# Model hyper-parameters for training and tuning
+# =====================================================================
+baseline:
+  enabled: true          # "persistence" model: forecast = current PM2.5 (the bar every model must beat)
+
+models:
+  ridge_regression:      # time-series regression on lag features
+    enabled: true
+    params:
+      alpha: 1.0
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 18
+      min_samples_leaf: 5
+      max_samples: 0.3   # each tree sees 30% of rows -> much faster on a laptop
+      n_jobs: -1
+      random_state: 42
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 800
+      learning_rate: 0.05
+      max_depth: 8
+      subsample: 0.8
+      colsample_bytree: 0.8
+      min_child_weight: 5
+      tree_method: hist
+      n_jobs: -1
+      random_state: 42
+      early_stopping_rounds: 50
+
+tuning:
+  model: xgboost
+  n_trials: 10
+  random_seed: 42
+  search_space:
+    max_depth: [4, 6, 8, 10]
+    learning_rate: [0.03, 0.05, 0.1]
+    subsample: [0.7, 0.8, 1.0]
+    colsample_bytree: [0.6, 0.8, 1.0]
+    min_child_weight: [1, 5, 10]
+    reg_lambda: [0.5, 1.0, 5.0]
+  fixed_params:
+    n_estimators: 1000
+    tree_method: hist
+    n_jobs: -1
+    random_state: 42
+    early_stopping_rounds: 50

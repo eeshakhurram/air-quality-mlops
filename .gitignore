@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+test-results/
+.ipynb_checkpoints/
+
+# Secrets / local settings (NEVER commit)
+.env
+*.env
+!.env.example
+.dvc/config.local
+
+# Data: tracked by DVC, not Git
+/data/external/
+
+# Local MLflow files (we use DagsHub; only tests create a temporary one)
+mlflow*.db
+mlruns/
+mlartifacts/
+
+# Logs
+logs/*.log
+pipelines/airflow/logs/*
+!pipelines/airflow/logs/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Feature store runtime files (rebuilt by `python -m feature_store.materialize`)
+feature_store/feature_repo/data/
+
+# API runtime logs (prediction log used for monitoring)
+logs/api/*
+!logs/api/.gitkeep
+
+# BentoML local store / build output
+bentoml/

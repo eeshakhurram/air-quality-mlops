@@ -1,0 +1,197 @@
+# CI quality gates: lint + security -> tests -> model regression gate -> build (and publish) the ML image.
+# Any failing job stops the jobs after it; with branch protection, a red check blocks merging the PR.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  lint-security:
+    name: Lint and security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install linters
+        run: pip install ruff==0.8.6 bandit==1.9.4
+      - name: Code quality (ruff)
+        run: ruff check src pipelines tests feature_store scripts
+      - name: Python security scan (bandit, medium+ severity)
+        run: bandit -r src pipelines feature_store scripts -ll
+      - name: Secret scan (no tokens or passwords committed)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  tests:
+    name: Unit, data, model and integration tests
+    needs: lint-security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Dependency vulnerability scan (report only)
+        continue-on-error: true
+        run: pip-audit -r requirements.txt
+      - name: Run tests
+        run: |
+          mkdir -p test-results
+          pytest -m "not regression" --cov=src --cov-report=term --cov-report=xml:test-results/coverage.xml \
+                 --junitxml=test-results/junit.xml
+      - name: Compile Kubeflow pipeline
+        run: python -m pipelines.kubeflow.pipeline_definition
+      - name: Upload test results and compiled pipeline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            test-results/
+            pipelines/kubeflow/compiled_pipeline.yaml
+
+  quality-gate:
+    name: Model quality gate (regression tests on the champion)
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Pull champion model and test data from DagsHub (DVC)
+        run: |
+          if [ -z "$DAGSHUB_TOKEN" ]; then echo "::error::GitHub secret DAGSHUB_TOKEN is not set"; exit 1; fi
+          dvc remote modify origin --local access_key_id "$DAGSHUB_TOKEN"
+          dvc remote modify origin --local secret_access_key "$DAGSHUB_TOKEN"
+          if [ -f dvc.lock ] && [ -f models/champion.dvc ]; then
+            dvc pull data/processed models/champion
+          else
+            echo "No trained pipeline outputs committed yet - regression tests will be skipped"
+          fi
+      - name: Regression tests (fail = model quality dropped -> block merge)
+        run: pytest -m regression -v
+
+  api-container:
+    name: API container - build, run and test (Flask + BentoML)
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    env:
+      DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install DVC + BentoML
+        run: pip install -r requirements.txt -r requirements-bentoml.txt
+      - name: Pull champion model and data
+        id: pull
+        run: |
+          dvc remote modify origin --local access_key_id "$DAGSHUB_TOKEN"
+          dvc remote modify origin --local secret_access_key "$DAGSHUB_TOKEN"
+          if [ -f models/champion.dvc ]; then
+            dvc pull models/champion data/processed data/raw && echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No champion model yet - skipping container tests"; echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build the Flask API image
+        if: steps.pull.outputs.ready == 'true'
+        run: docker build -f docker/Dockerfile.api -t air-quality-api:ci .
+      - name: Run the container and test it (another machine = the CI runner)
+        if: steps.pull.outputs.ready == 'true'
+        run: |
+          docker run -d --name api -p 8000:8000 -e APP_ENV=prod -e API_KEY=ci-test-key air-quality-api:ci
+          for i in $(seq 1 30); do curl -sf http://localhost:8000/health && break; sleep 2; done
+          python scripts/make_example_requests.py
+          code=$(curl -s -o /tmp/ok.json -w "%{http_code}" -H "Content-Type: application/json" -H "X-API-Key: ci-test-key" \
+                 --data @docs/examples/predict_request.json http://localhost:8000/predict)
+          cat /tmp/ok.json; test "$code" = "200"
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" \
+                 --data @docs/examples/predict_request.json http://localhost:8000/predict)
+          test "$code" = "401"
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" -H "X-API-Key: ci-test-key" \
+                 --data @docs/examples/predict_request_invalid.json http://localhost:8000/predict)
+          test "$code" = "422"
+          curl -sf http://localhost:8000/metrics | grep aq_api_requests_total
+          docker logs api | tail -20
+      - name: Build, containerize and smoke-test the BentoML service
+        if: steps.pull.outputs.ready == 'true'
+        run: |
+          python -m src.serving.bento_package --source local
+          bentoml build
+          bentoml containerize air_quality_forecaster:latest -t air-quality-bento:ci
+          docker run -d --name bento -p 3000:3000 air-quality-bento:ci
+          for i in $(seq 1 40); do curl -sf http://localhost:3000/readyz && break; sleep 3; done
+          code=$(curl -s -o /tmp/bento.json -w "%{http_code}" -H "Content-Type: application/json" \
+                 --data @docs/examples/bentoml_request.json http://localhost:3000/predict)
+          cat /tmp/bento.json; test "$code" = "200"
+
+  build-image:
+    name: Build (and on main, publish) the ML image
+    needs: [tests, quality-gate, api-container]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image name (GHCR needs lower-case)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/air-quality-ml" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build image (push only from main after all checks passed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile.ml
+          load: true
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+      - name: Container vulnerability scan (report only)
+        uses: aquasecurity/trivy-action@0.28.0
+        continue-on-error: true
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"

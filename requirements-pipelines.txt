@@ -1,0 +1,3 @@
+# ---- Orchestration: Kubeflow Pipelines SDK (used inside the ML image and by Airflow) ----
+kfp==2.18.2
+kfp-kubernetes==2.18.2

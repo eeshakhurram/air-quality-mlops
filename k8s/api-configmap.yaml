@@ -1,0 +1,11 @@
+# Non-secret configuration of the API (the API key lives in a Secret, never here).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: air-quality-api-config
+  namespace: aq-serving
+data:
+  APP_ENV: "prod"
+  MODEL_SOURCE: "local"
+  MODEL_DIR: "/app/models/champion"
+  GUNICORN_THREADS: "4"

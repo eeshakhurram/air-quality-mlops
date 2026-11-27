@@ -1,0 +1,111 @@
+# =====================================================================
+# Pipeline configuration: Air Quality Forecasting and Pollution Alerts
+# Every script reads its settings from here; nothing is hard-coded.
+# =====================================================================
+project:
+  name: air-quality-forecasting
+  random_seed: 42
+
+data:
+  source_name: "UCI Beijing Multi-Site Air Quality (id 501)"
+  source_url: "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip"
+  license: "CC BY 4.0"
+  download_dir: data/external          # downloaded zip (NOT tracked; can be re-downloaded)
+  zip_filename: beijing_multi_site_air_quality.zip
+  raw_dir: data/raw                    # tracked by DVC
+  raw_filename: beijing_air_quality_raw.csv
+  processed_dir: data/processed        # tracked by DVC
+  # DATA VERSION CONTROL: v1 uses data up to 2016-02-29.
+  # Later you change end_date to 2017-02-28 to create data v2 (simulates new data arriving).
+  start_date: "2013-03-01"
+  end_date: "2016-02-29"
+
+stations:
+  - Aotizhongxin
+  - Changping
+  - Dingling
+  - Dongsi
+  - Guanyuan
+  - Gucheng
+  - Huairou
+  - Nongzhanguan
+  - Shunyi
+  - Tiantan
+  - Wanliu
+  - Wanshouxigong
+
+validation:
+  report_path: reports/validation_report.json
+  # Maximum allowed share of missing values per column (0.10 = 10%)
+  max_missing_fraction:
+    pm25: 0.10
+    pm10: 0.10
+    so2: 0.10
+    no2: 0.10
+    co: 0.10
+    o3: 0.10
+    temp: 0.05
+    pres: 0.05
+    dewp: 0.05
+    rain: 0.05
+    wd: 0.05
+    wspm: 0.05
+  # Physically plausible ranges (values outside = invalid records)
+  value_ranges:
+    pm25: [0, 1500]
+    pm10: [0, 1500]
+    so2: [0, 1000]
+    no2: [0, 500]
+    co: [0, 15000]
+    o3: [0, 1500]
+    temp: [-40, 50]
+    pres: [950, 1070]
+    dewp: [-50, 40]
+    rain: [0, 200]
+    wspm: [0, 30]
+  min_rows: 10000
+
+features:
+  target_source_column: pm25
+  forecast_horizon_hours: 6           # predict PM2.5 six hours ahead
+  lag_hours: [1, 2, 3, 6, 12, 24]
+  rolling_windows_hours: [3, 6, 12, 24]
+  interpolation_limit_hours: 6        # fill gaps of up to 6 h; longer gaps stay missing
+  pollutant_columns: [pm25, pm10, so2, no2, co, o3]
+  weather_columns: [temp, pres, dewp, rain, wspm]
+  split:                              # chronological split (no shuffling for time series)
+    train_fraction: 0.70
+    val_fraction: 0.15                # test = remaining 0.15
+
+alerts:
+  pm25_threshold: 75.0                # ug/m3 (China 24-h Grade II limit); alert if forecast >= this
+
+mlflow:
+  # The tracking server (DagsHub) is set with the env var MLFLOW_TRACKING_URI in .env - never in this file.
+  experiment_name: air-quality-pm25-forecasting
+  registered_model_name: air-quality-pm25-forecaster
+
+quality_gate:
+  min_test_r2: 0.50
+  max_rmse_ratio_vs_baseline: 0.95    # candidate RMSE must be at least 5% better than persistence baseline
+  min_alert_recall: 0.60              # must catch at least 60% of real high-pollution hours
+
+paths:
+  models_dir: models
+  reports_dir: reports
+  figures_dir: reports/figures
+  logs_dir: logs
+
+drift:                                # used by Airflow to decide whether retraining is needed
+  columns: [pm25, pm10, no2, co, temp, dewp, pres, wspm]
+  window_days: 90                     # compare the most recent 90 days ...
+  psi_threshold: 0.2                  # ... per column, PSI > 0.2 = significant drift
+  min_share_drifted_columns: 0.3      # retrain if >= 30% of columns drifted
+
+monitoring:                           # offline monitoring of the deployed model (src/monitoring/monitor.py)
+  columns: [pm25, pm10, no2, co, temp, dewp, pres, wspm]
+  reference_sample_rows: 20000
+  drift_share_threshold: 0.5          # Evidently: retrain if >= 50% of monitored columns drifted
+  max_mae_with_labels: 15.0           # retrain if MAE on labelled predictions exceeds this (ug/m3)
+  min_recall_with_labels: 0.5         # ... or alert recall falls below this
+  airflow_dag_id: air_quality_ml_orchestrator

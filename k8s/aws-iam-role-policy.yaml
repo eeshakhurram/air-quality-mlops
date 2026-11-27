@@ -1,0 +1,20 @@
+# AWS permissions for the deployed API (ECS task role / EKS service-account role): least privilege.
+# The API itself only READS model packages and WRITES prediction logs to its own S3 prefixes.
+# The same policy is created by infra/aws/cloudformation.yaml (resource TaskRole).
+Version: "2012-10-17"
+Statement:
+  - Sid: ReadApprovedModelPackages
+    Effect: Allow
+    Action: ["s3:GetObject"]
+    Resource: "arn:aws:s3:::<artifact-bucket>/models/*"
+  - Sid: WritePredictionLogs
+    Effect: Allow
+    Action: ["s3:PutObject"]
+    Resource: "arn:aws:s3:::<artifact-bucket>/prediction-logs/*"
+  - Sid: ListOwnPrefixesOnly
+    Effect: Allow
+    Action: ["s3:ListBucket"]
+    Resource: "arn:aws:s3:::<artifact-bucket>"
+    Condition:
+      StringLike:
+        s3:prefix: ["models/*", "prediction-logs/*"]

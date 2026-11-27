@@ -1,0 +1,22 @@
+[project]
+name = "air-quality-mlops"
+version = "0.1.0"
+description = "Air Quality Forecasting and Pollution Alert System (MLOps course project)"
+requires-python = ">=3.11,<3.12"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["pipelines/airflow/logs", "pipelines/kubeflow/compiled_pipeline.yaml"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E402"]   # matplotlib.use("Agg") must run before pyplot is imported
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end test of all modules together (about 1 minute)",
+    "regression: checks the REAL champion model on REAL data (needs dvc pull)",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]

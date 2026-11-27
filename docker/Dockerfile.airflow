@@ -1,0 +1,10 @@
+# Airflow 3 image + a SEPARATE virtual environment with our ML dependencies.
+# Airflow's own libraries and the ML libraries never conflict (e.g. different SQLAlchemy versions).
+FROM apache/airflow:3.4.0-python3.11
+
+USER airflow
+COPY requirements.txt requirements-pipelines.txt /tmp/requirements/
+RUN python -m venv /home/airflow/ml-venv \
+    && /home/airflow/ml-venv/bin/pip install --no-cache-dir --upgrade pip \
+    && /home/airflow/ml-venv/bin/pip install --no-cache-dir \
+       -r /tmp/requirements/requirements.txt -r /tmp/requirements/requirements-pipelines.txt

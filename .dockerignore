@@ -1,0 +1,22 @@
+# Keep images small and secret-free
+.env
+*.env
+.git
+.venv
+venv
+.dvc/cache
+.dvc/tmp
+.dvc/config.local
+data
+models/candidate
+reports
+feature_store/feature_repo/data
+bentoml
+logs
+docs
+mlruns
+mlflow*.db
+pipelines/airflow/logs
+**/__pycache__
+.pytest_cache
+.ruff_cache

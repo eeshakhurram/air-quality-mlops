@@ -1,0 +1,16 @@
+# Stable address + load balancing across all READY pods of the Deployment.
+apiVersion: v1
+kind: Service
+metadata:
+  name: air-quality-api
+  namespace: aq-serving
+  labels:
+    app: air-quality-api
+spec:
+  type: ClusterIP
+  selector:
+    app: air-quality-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

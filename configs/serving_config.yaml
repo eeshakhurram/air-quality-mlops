@@ -1,0 +1,20 @@
+# Serving configuration. APP_ENV (dev | prod) selects the section. Secrets (API_KEY) never live here.
+common:
+  model_dir: models/champion
+  max_history_rows: 2000          # abusive/oversized requests are rejected
+  max_feature_rows: 500
+  max_content_length_mb: 2
+  prediction_log: logs/predictions.jsonl
+  drift_window: 300               # recent inputs used for the live PSI drift metric
+  drift_update_every: 25          # recompute drift every N predicted rows
+  feedback_window: 500            # labelled predictions used for the rolling error metric
+
+dev:
+  require_api_key: false
+  rate_limit_per_minute: 600
+  log_level: DEBUG
+
+prod:
+  require_api_key: true
+  rate_limit_per_minute: 120
+  log_level: INFO

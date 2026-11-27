@@ -1,0 +1,22 @@
+# BentoML build file:  bentoml build   (run from the project root after `python -m src.serving.bento_package`)
+service: "src.serving.bentoml_service:AirQualityForecaster"
+labels:
+  project: air-quality-mlops
+  owner: student3-deployment
+include:
+  - "src/**/*.py"
+  - "configs/*.yaml"
+exclude:
+  - "tests/"
+  - "data/"
+python:
+  requirements_txt: "./requirements-bentoml.txt"
+envs:
+  - name: AQ_OUTPUT_ROOT
+    value: /tmp/aq
+  - name: APP_ENV
+    value: prod
+docker:
+  python_version: "3.11"
+  system_packages:
+    - libgomp1

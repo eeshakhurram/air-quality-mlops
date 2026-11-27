@@ -1,0 +1,13 @@
+# Feast feature repository (local development setup).
+# Offline store: Parquet files (point-in-time correct joins for TRAINING).
+# Online store : SQLite file (low-latency lookups of the LATEST features for SERVING).
+# Production choice: offline = S3 Parquet / Redshift / BigQuery, online = Redis or DynamoDB.
+project: air_quality
+provider: local
+registry: data/registry.db
+online_store:
+  type: sqlite
+  path: data/online_store.db
+offline_store:
+  type: file
+entity_key_serialization_version: 3

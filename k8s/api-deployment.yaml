@@ -1,0 +1,70 @@
+# Inference API: 3 replicas, health probes, resource limits, rolling updates, non-root.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: air-quality-api
+  namespace: aq-serving
+  labels:
+    app: air-quality-api
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5                 # keeps old ReplicaSets -> `kubectl rollout undo` = rollback
+  selector:
+    matchLabels:
+      app: air-quality-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0                   # never fewer healthy pods than requested during an update
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: air-quality-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: api
+          image: air-quality-api:0.1.0        # built locally and loaded with `kind load docker-image`
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: air-quality-api-config
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: air-quality-api-secret
+                  key: API_KEY
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+          startupProbe:                     # model loading can take a few seconds
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            failureThreshold: 20
+          readinessProbe:                   # not ready -> removed from the Service (no traffic)
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:                    # broken -> container is restarted
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

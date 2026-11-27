@@ -1,0 +1,14 @@
+# ---- Development + CI: tests, linting, security scanning ----
+-r requirements.txt
+-r requirements-pipelines.txt
+-r requirements-monitoring.txt
+flask==3.1.3
+gunicorn==23.0.0
+prometheus-client==0.24.1
+bentoml==1.4.40
+pytest==9.2.0
+pytest-cov==7.1.0
+moto[s3,server]==5.2.6    # mock S3 for storage tests
+ruff==0.8.6
+bandit==1.9.4             # Python security linter
+pip-audit==2.10.1         # dependency vulnerability scan

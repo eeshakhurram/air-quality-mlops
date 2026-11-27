@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: air-quality
+    folder: Air Quality MLOps
+    type: file
+    disableDeletion: true
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

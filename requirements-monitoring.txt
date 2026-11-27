@@ -1,0 +1,3 @@
+# ---- Offline monitoring + feature store (used on your PC / in Airflow, not in the API image) ----
+evidently==0.7.23
+feast==0.68.0

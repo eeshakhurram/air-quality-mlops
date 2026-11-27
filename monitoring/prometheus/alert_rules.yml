@@ -1,0 +1,53 @@
+# Alert thresholds (requirement 3.12). Visible at http://localhost:9090/alerts
+groups:
+  - name: air-quality-api
+    rules:
+      - alert: ApiDown
+        expr: up{job="air-quality-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Air-quality API is not responding to Prometheus"
+          runbook: "docs/monitoring.md#apidown"
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(aq_api_errors_total[2m])) / clamp_min(sum(rate(aq_api_requests_total[2m])), 0.001) > 0.05
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 5% of API requests fail"
+          runbook: "docs/monitoring.md#higherrorrate"
+
+      - alert: HighPredictionLatency
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(aq_api_request_latency_seconds_bucket{endpoint="/predict"}[5m]))) > 1
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 /predict latency above 1 second"
+          runbook: "docs/monitoring.md#highpredictionlatency"
+
+      - alert: InputDataDrift
+        expr: max(aq_input_drift_psi) > 0.2
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Input distribution drifted from the training data (PSI > 0.2)"
+          runbook: "docs/monitoring.md#inputdatadrift"
+
+      - alert: DataQualityFailures
+        expr: sum(increase(aq_data_quality_failures_total[5m])) > 10
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 10 rejected (invalid) inputs in 5 minutes"
+          runbook: "docs/monitoring.md#dataqualityfailures"
+
+      - alert: ModelPerformanceDegraded
+        expr: max(aq_model_rolling_mae) > 15
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "MAE on recent labelled predictions above 15 ug/m3"
+          runbook: "docs/monitoring.md#modelperformancedegraded"

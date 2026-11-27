@@ -1,0 +1,86 @@
+# DVC PIPELINE: each stage = one Student 1 module. `dvc repro` re-runs ONLY the stages whose
+# inputs (deps / params) changed, and records the exact versions in dvc.lock.
+# data/raw is the pipeline INPUT: it is produced by ingestion (run by Airflow or by hand)
+# and versioned separately with `dvc add data/raw`.
+stages:
+  validate:
+    cmd: python -m src.data.validation
+    deps:
+      - data/raw
+      - src/data/validation.py
+    params:
+      - configs/pipeline_config.yaml:
+          - validation
+          - stations
+    outs:
+      - reports/validation_report.json:
+          cache: false
+
+  preprocess:
+    cmd: python -m src.features.preprocessing
+    deps:
+      - data/raw
+      - reports/validation_report.json
+      - src/features/preprocessing.py
+    params:
+      - configs/pipeline_config.yaml:
+          - features
+          - stations
+    outs:
+      - data/processed
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed
+      - src/models/train.py
+      - src/models/common.py
+      - src/models/baselines.py
+    params:
+      - configs/model_params.yaml:
+          - baseline
+          - models
+    outs:
+      - reports/training_summary.json:
+          cache: false
+
+  tune:
+    cmd: python -m src.models.tune
+    deps:
+      - data/processed
+      - src/models/tune.py
+      - src/models/train.py
+    params:
+      - configs/model_params.yaml:
+          - tuning
+    outs:
+      - reports/tuning_summary.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.models.evaluate
+    deps:
+      - data/processed
+      - reports/training_summary.json
+      - reports/tuning_summary.json
+      - src/models/evaluate.py
+    params:
+      - configs/pipeline_config.yaml:
+          - quality_gate
+          - alerts
+    outs:
+      - models/candidate
+    metrics:
+      - reports/evaluation_report.json:
+          cache: false
+
+  report:
+    cmd: python -m src.models.report
+    deps:
+      - reports/training_summary.json
+      - reports/tuning_summary.json
+      - reports/evaluation_report.json
+      - src/models/report.py
+    outs:
+      - reports/model_comparison.md:
+          cache: false
