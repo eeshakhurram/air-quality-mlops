@@ -1,0 +1,14 @@
+title = "air-quality-mlops gitleaks config"
+
+# Keep all of gitleaks' built-in secret rules
+[extend]
+useDefault = true
+
+# "ci-test-key" is a throwaway API key used only inside the CI test container
+# (ci.yml, api-container job). It is not a real secret, so ignore lines containing it.
+[[allowlists]]
+description = "Dummy CI-only API key"
+regexTarget = "line"
+regexes = [
+  '''ci-test-key''',
+]
