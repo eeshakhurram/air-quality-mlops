@@ -33,7 +33,8 @@ env:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Skips cleanly (grey) until the AWS variables are set up in Phase M
+    if: vars.ECS_CLUSTER != '' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment: production                 # add a required reviewer = manual approval gate
     env:
