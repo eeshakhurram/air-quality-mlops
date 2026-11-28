@@ -86,7 +86,7 @@ mlflow:
   registered_model_name: air-quality-pm25-forecaster
 
 quality_gate:
-  min_test_r2: 0.50
+  min_test_r2: 0.99
   max_rmse_ratio_vs_baseline: 0.95    # candidate RMSE must be at least 5% better than persistence baseline
   min_alert_recall: 0.60              # must catch at least 60% of real high-pollution hours
 
