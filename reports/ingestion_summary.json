@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-27T20:45:30.879771+00:00",
+  "source": "UCI Beijing Multi-Site Air Quality (id 501)",
+  "source_url": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+  "license": "CC BY 4.0",
+  "start_date": "2013-03-01",
+  "end_date": "2016-02-29",
+  "rows": 315648,
+  "stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "first_timestamp": "2013-03-01 00:00:00",
+  "last_timestamp": "2016-02-29 23:00:00",
+  "missing_values_per_column": {
+    "datetime": 0,
+    "station": 0,
+    "pm25": 6372,
+    "pm10": 4615,
+    "so2": 6987,
+    "no2": 9659,
+    "co": 18106,
+    "o3": 10177,
+    "temp": 179,
+    "pres": 180,
+    "dewp": 184,
+    "rain": 176,
+    "wd": 675,
+    "wspm": 178
+  },
+  "output_file": "data/raw/beijing_air_quality_raw.csv"
+}

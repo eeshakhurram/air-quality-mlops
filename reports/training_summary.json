@@ -1,0 +1,59 @@
+[
+  {
+    "run_id": "610d5479ec264692a5a2d0dde2dc71de",
+    "run_name": "xgboost",
+    "model_type": "xgboost",
+    "data_sha256_val": "b1fa761997f6b446",
+    "val_rmse": 31.048,
+    "val_mae": 21.02238,
+    "val_r2": 0.57534,
+    "val_alert_precision": 0.69742,
+    "val_alert_recall": 0.78264,
+    "val_alert_f1": 0.73758,
+    "val_alert_rate_true": 0.29515,
+    "training_duration_sec": 16.01,
+    "best_iteration": 195
+  },
+  {
+    "run_id": "2b036988ee7848568941a11fb1389b6c",
+    "run_name": "random_forest",
+    "model_type": "random_forest",
+    "data_sha256_val": "b1fa761997f6b446",
+    "val_rmse": 31.38256,
+    "val_mae": 21.41791,
+    "val_r2": 0.56614,
+    "val_alert_precision": 0.6901,
+    "val_alert_recall": 0.78301,
+    "val_alert_f1": 0.73362,
+    "val_alert_rate_true": 0.29515,
+    "training_duration_sec": 66.27
+  },
+  {
+    "run_id": "2dab473cd1d94dcbafe5aaf9c7e1ac64",
+    "run_name": "ridge_regression",
+    "model_type": "ridge_regression",
+    "data_sha256_val": "b1fa761997f6b446",
+    "val_rmse": 34.24991,
+    "val_mae": 24.44061,
+    "val_r2": 0.48324,
+    "val_alert_precision": 0.6978,
+    "val_alert_recall": 0.70266,
+    "val_alert_f1": 0.70022,
+    "val_alert_rate_true": 0.29515,
+    "training_duration_sec": 0.28
+  },
+  {
+    "run_id": "1ff74464913142168e805c4fdc4141a8",
+    "run_name": "baseline_persistence",
+    "model_type": "baseline_persistence",
+    "data_sha256_val": "b1fa761997f6b446",
+    "val_rmse": 36.22175,
+    "val_mae": 23.72166,
+    "val_r2": 0.42202,
+    "val_alert_precision": 0.69377,
+    "val_alert_recall": 0.69644,
+    "val_alert_f1": 0.6951,
+    "val_alert_rate_true": 0.29515,
+    "training_duration_sec": 0.0
+  }
+]

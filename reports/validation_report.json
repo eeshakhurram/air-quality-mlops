@@ -1,0 +1,79 @@
+{
+  "validated_at_utc": "2026-11-27T22:08:10.953219+00:00",
+  "rows": 315648,
+  "columns": [
+    "datetime",
+    "station",
+    "pm25",
+    "pm10",
+    "so2",
+    "no2",
+    "co",
+    "o3",
+    "temp",
+    "pres",
+    "dewp",
+    "rain",
+    "wd",
+    "wspm"
+  ],
+  "date_range": [
+    "2013-03-01 00:00:00",
+    "2016-02-29 23:00:00"
+  ],
+  "overall_passed": true,
+  "checks": [
+    {
+      "check": "schema_types_ranges_categories",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "missing_value_fraction",
+      "passed": true,
+      "details": {
+        "missing_fraction": {
+          "datetime": 0.0,
+          "station": 0.0,
+          "pm25": 0.02019,
+          "pm10": 0.01462,
+          "so2": 0.02214,
+          "no2": 0.0306,
+          "co": 0.05736,
+          "o3": 0.03224,
+          "temp": 0.00057,
+          "pres": 0.00057,
+          "dewp": 0.00058,
+          "rain": 0.00056,
+          "wd": 0.00214,
+          "wspm": 0.00056
+        },
+        "columns_over_limit": {}
+      }
+    },
+    {
+      "check": "no_duplicate_station_timestamps",
+      "passed": true,
+      "details": {
+        "duplicate_rows": 0
+      }
+    },
+    {
+      "check": "row_count_and_station_coverage",
+      "passed": true,
+      "details": {
+        "rows": 315648,
+        "min_rows": 10000,
+        "missing_stations": []
+      }
+    },
+    {
+      "check": "hourly_continuity_info",
+      "passed": true,
+      "details": {
+        "expected_rows_per_station": 26304,
+        "min_rows_any_station": 26304
+      }
+    }
+  ]
+}

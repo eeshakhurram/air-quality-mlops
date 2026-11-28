@@ -1,0 +1,52 @@
+{
+  "evaluated_at_utc": "2026-11-27T22:21:46.107885+00:00",
+  "candidate_run_id": "8d4e8843cd7c442680bff6a231551c88",
+  "candidate_run_name": "xgboost_tuned",
+  "candidate_model_type": "xgboost",
+  "test_rows": 46433,
+  "test_period": [
+    "2015-09-19 04:00:00",
+    "2016-02-29 17:00:00"
+  ],
+  "candidate_test_metrics": {
+    "test_rmse": 64.24581,
+    "test_mae": 34.39462,
+    "test_r2": 0.62116,
+    "test_alert_precision": 0.7662,
+    "test_alert_recall": 0.88376,
+    "test_alert_f1": 0.82079,
+    "test_alert_rate_true": 0.37112
+  },
+  "baseline_test_metrics": {
+    "test_rmse": 70.00813,
+    "test_mae": 36.13121,
+    "test_r2": 0.55016,
+    "test_alert_precision": 0.80851,
+    "test_alert_recall": 0.80809,
+    "test_alert_f1": 0.8083,
+    "test_alert_rate_true": 0.37112
+  },
+  "champion_version": null,
+  "champion_test_metrics": null,
+  "quality_gate": {
+    "passed": true,
+    "checks": {
+      "min_test_r2": {
+        "value": 0.62116,
+        "required": ">= 0.5",
+        "passed": true
+      },
+      "rmse_vs_baseline": {
+        "value": 0.9177,
+        "required": "<= 0.95",
+        "passed": true
+      },
+      "min_alert_recall": {
+        "value": 0.88376,
+        "required": ">= 0.6",
+        "passed": true
+      }
+    }
+  },
+  "registered_version": "1"
+}

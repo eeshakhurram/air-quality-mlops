@@ -1,0 +1,330 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.data.validation
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: fedf7d4d5f6fb42bcd92c67b17d6a061.dir
+      size: 28177710
+      nfiles: 1
+    - path: src/data/validation.py
+      hash: md5
+      md5: c68c5ef8fc9273dcafd24c21be81edc8
+      size: 5341
+    params:
+      configs/pipeline_config.yaml:
+        stations:
+        - Aotizhongxin
+        - Changping
+        - Dingling
+        - Dongsi
+        - Guanyuan
+        - Gucheng
+        - Huairou
+        - Nongzhanguan
+        - Shunyi
+        - Tiantan
+        - Wanliu
+        - Wanshouxigong
+        validation:
+          report_path: reports/validation_report.json
+          max_missing_fraction:
+            pm25: 0.1
+            pm10: 0.1
+            so2: 0.1
+            no2: 0.1
+            co: 0.1
+            o3: 0.1
+            temp: 0.05
+            pres: 0.05
+            dewp: 0.05
+            rain: 0.05
+            wd: 0.05
+            wspm: 0.05
+          value_ranges:
+            pm25:
+            - 0
+            - 1500
+            pm10:
+            - 0
+            - 1500
+            so2:
+            - 0
+            - 1000
+            no2:
+            - 0
+            - 500
+            co:
+            - 0
+            - 15000
+            o3:
+            - 0
+            - 1500
+            temp:
+            - -40
+            - 50
+            pres:
+            - 950
+            - 1070
+            dewp:
+            - -50
+            - 40
+            rain:
+            - 0
+            - 200
+            wspm:
+            - 0
+            - 30
+          min_rows: 10000
+    outs:
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 932ba1d08696eca32319d8634b07e89e
+      size: 1628
+  preprocess:
+    cmd: python -m src.features.preprocessing
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: fedf7d4d5f6fb42bcd92c67b17d6a061.dir
+      size: 28177710
+      nfiles: 1
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 932ba1d08696eca32319d8634b07e89e
+      size: 1628
+    - path: src/features/preprocessing.py
+      hash: md5
+      md5: 5fa651ec74536984322dddedf655d2b9
+      size: 10413
+    params:
+      configs/pipeline_config.yaml:
+        features:
+          target_source_column: pm25
+          forecast_horizon_hours: 6
+          lag_hours:
+          - 1
+          - 2
+          - 3
+          - 6
+          - 12
+          - 24
+          rolling_windows_hours:
+          - 3
+          - 6
+          - 12
+          - 24
+          interpolation_limit_hours: 6
+          pollutant_columns:
+          - pm25
+          - pm10
+          - so2
+          - no2
+          - co
+          - o3
+          weather_columns:
+          - temp
+          - pres
+          - dewp
+          - rain
+          - wspm
+          split:
+            train_fraction: 0.7
+            val_fraction: 0.15
+        stations:
+        - Aotizhongxin
+        - Changping
+        - Dingling
+        - Dongsi
+        - Guanyuan
+        - Gucheng
+        - Huairou
+        - Nongzhanguan
+        - Shunyi
+        - Tiantan
+        - Wanliu
+        - Wanshouxigong
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
+      size: 16144951
+      nfiles: 4
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
+      size: 16144951
+      nfiles: 4
+    - path: src/models/baselines.py
+      hash: md5
+      md5: 411673eaf778c676547592ba3ffe3d14
+      size: 704
+    - path: src/models/common.py
+      hash: md5
+      md5: 00ee21215a078d6e85968f47b23b7bdd
+      size: 8049
+    - path: src/models/train.py
+      hash: md5
+      md5: e3ad0605c72d2208695699aa1472d4a5
+      size: 7235
+    params:
+      configs/model_params.yaml:
+        baseline:
+          enabled: true
+        models:
+          ridge_regression:
+            enabled: true
+            params:
+              alpha: 1.0
+          random_forest:
+            enabled: true
+            params:
+              n_estimators: 100
+              max_depth: 18
+              min_samples_leaf: 5
+              max_samples: 0.3
+              n_jobs: -1
+              random_state: 42
+          xgboost:
+            enabled: true
+            params:
+              n_estimators: 800
+              learning_rate: 0.05
+              max_depth: 8
+              subsample: 0.8
+              colsample_bytree: 0.8
+              min_child_weight: 5
+              tree_method: hist
+              n_jobs: -1
+              random_state: 42
+              early_stopping_rounds: 50
+    outs:
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 6a413225b88a7965aed459aeb78d9ef1
+      size: 1739
+  tune:
+    cmd: python -m src.models.tune
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
+      size: 16144951
+      nfiles: 4
+    - path: src/models/train.py
+      hash: md5
+      md5: e3ad0605c72d2208695699aa1472d4a5
+      size: 7235
+    - path: src/models/tune.py
+      hash: md5
+      md5: e0396c739bb0e490655ad9a69f36131c
+      size: 3298
+    params:
+      configs/model_params.yaml:
+        tuning:
+          model: xgboost
+          n_trials: 10
+          random_seed: 42
+          search_space:
+            max_depth:
+            - 4
+            - 6
+            - 8
+            - 10
+            learning_rate:
+            - 0.03
+            - 0.05
+            - 0.1
+            subsample:
+            - 0.7
+            - 0.8
+            - 1.0
+            colsample_bytree:
+            - 0.6
+            - 0.8
+            - 1.0
+            min_child_weight:
+            - 1
+            - 5
+            - 10
+            reg_lambda:
+            - 0.5
+            - 1.0
+            - 5.0
+          fixed_params:
+            n_estimators: 1000
+            tree_method: hist
+            n_jobs: -1
+            random_state: 42
+            early_stopping_rounds: 50
+    outs:
+    - path: reports/tuning_summary.json
+      hash: md5
+      md5: 333d59f65175df949d9195b59ecba5c3
+      size: 7941
+  evaluate:
+    cmd: python -m src.models.evaluate
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
+      size: 16144951
+      nfiles: 4
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 6a413225b88a7965aed459aeb78d9ef1
+      size: 1739
+    - path: reports/tuning_summary.json
+      hash: md5
+      md5: 333d59f65175df949d9195b59ecba5c3
+      size: 7941
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: c3cb835509181c740674471298706ed4
+      size: 10159
+    params:
+      configs/pipeline_config.yaml:
+        alerts:
+          pm25_threshold: 75.0
+        quality_gate:
+          min_test_r2: 0.5
+          max_rmse_ratio_vs_baseline: 0.95
+          min_alert_recall: 0.6
+    outs:
+    - path: models/candidate
+      hash: md5
+      md5: 04b798b3ff279bb3a7bf6a0ac414c2f8.dir
+      size: 3782474
+      nfiles: 4
+    - path: reports/evaluation_report.json
+      hash: md5
+      md5: a0bea0d8211aab5713a13fa9a3c083eb
+      size: 1340
+  report:
+    cmd: python -m src.models.report
+    deps:
+    - path: reports/evaluation_report.json
+      hash: md5
+      md5: a0bea0d8211aab5713a13fa9a3c083eb
+      size: 1340
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 6a413225b88a7965aed459aeb78d9ef1
+      size: 1739
+    - path: reports/tuning_summary.json
+      hash: md5
+      md5: 333d59f65175df949d9195b59ecba5c3
+      size: 7941
+    - path: src/models/report.py
+      hash: md5
+      md5: c71da2384d1afc132435005e6790a282
+      size: 3631
+    outs:
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 42e5de1da6c51e92c2faf5159cac7877
+      size: 1513
