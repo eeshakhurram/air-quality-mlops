@@ -1,0 +1,6 @@
+outs:
+- md5: c36203877a7bae3a05b032a63f68c879.dir
+  size: 3782531
+  nfiles: 4
+  hash: md5
+  path: champion
