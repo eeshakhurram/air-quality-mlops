@@ -1,0 +1,1189 @@
+# PIPELINE DEFINITION
+# Name: air-quality-training-pipeline
+# Description: Feature engineering, parallel training, tuning, evaluation gate, registration, packaging
+# Inputs:
+#    git_commit: str [Default: 'unknown']
+#    raw_data_key: str
+#    raw_data_sha256: str [Default: 'unknown']
+components:
+  comp-condition-1:
+    dag:
+      tasks:
+        package-model:
+          cachingOptions:
+            enableCache: true
+          componentRef:
+            name: comp-package-model
+          inputs:
+            artifacts:
+              candidate_model:
+                componentInputArtifact: pipelinechannel--evaluate-candidate_model
+            parameters:
+              model_version:
+                componentInputParameter: pipelinechannel--evaluate-Output
+          retryPolicy:
+            backoffDuration: 0s
+            backoffFactor: 2.0
+            backoffMaxDuration: 3600s
+            maxRetryCount: 1
+          taskInfo:
+            name: D. package approved model
+    inputDefinitions:
+      artifacts:
+        pipelinechannel--evaluate-candidate_model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+      parameters:
+        pipelinechannel--evaluate-Output:
+          parameterType: STRING
+  comp-evaluate:
+    executorLabel: exec-evaluate
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        candidate_scores:
+          parameterType: STRUCT
+        git_commit:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        candidate_model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRING
+  comp-package-model:
+    executorLabel: exec-package-model
+    inputDefinitions:
+      artifacts:
+        candidate_model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+      parameters:
+        model_version:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        model_package:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRING
+  comp-preprocess:
+    executorLabel: exec-preprocess
+    inputDefinitions:
+      parameters:
+        raw_data_key:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: NUMBER_INTEGER
+  comp-train:
+    executorLabel: exec-train
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        git_commit:
+          parameterType: STRING
+        model_name:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        run_id:
+          parameterType: STRING
+        val_rmse:
+          parameterType: NUMBER_DOUBLE
+  comp-train-2:
+    executorLabel: exec-train-2
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        git_commit:
+          parameterType: STRING
+        model_name:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        run_id:
+          parameterType: STRING
+        val_rmse:
+          parameterType: NUMBER_DOUBLE
+  comp-train-3:
+    executorLabel: exec-train-3
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        git_commit:
+          parameterType: STRING
+        model_name:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        run_id:
+          parameterType: STRING
+        val_rmse:
+          parameterType: NUMBER_DOUBLE
+  comp-train-4:
+    executorLabel: exec-train-4
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        git_commit:
+          parameterType: STRING
+        model_name:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        run_id:
+          parameterType: STRING
+        val_rmse:
+          parameterType: NUMBER_DOUBLE
+  comp-tune:
+    executorLabel: exec-tune
+    inputDefinitions:
+      artifacts:
+        feature_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        test_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        val_data:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        git_commit:
+          parameterType: STRING
+        raw_data_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        run_id:
+          parameterType: STRING
+        val_rmse:
+          parameterType: NUMBER_DOUBLE
+deploymentSpec:
+  executors:
+    exec-evaluate:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - evaluate
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef evaluate(train_data: Input[Dataset], val_data: Input[Dataset],\
+          \ test_data: Input[Dataset],\n             feature_schema: Input[Artifact],\
+          \ candidate_scores: dict, git_commit: str, raw_data_sha256: str,\n     \
+          \        metrics: Output[Metrics], candidate_model: Output[Model]) -> str:\n\
+          \    \"\"\"Returns the registered model version if the quality gate PASSED,\
+          \ or \"\" if it FAILED.\"\"\"\n    import json\n    import os\n    import\
+          \ shutil\n\n    os.environ.update({\"GIT_COMMIT\": git_commit, \"RAW_DATA_SHA256\"\
+          : raw_data_sha256, \"AQ_ORCHESTRATOR\": \"kubeflow\"})\n    from src.models.evaluate\
+          \ import run_evaluation\n    from src.utils.config import load_config, project_dir,\
+          \ project_path\n\n    cfg = load_config()\n    processed = project_dir(cfg[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    print(\"Validation RMSE reported by the training\
+          \ pods:\", json.dumps(candidate_scores, indent=2))\n    passed = run_evaluation()\n\
+          \    report = json.loads(project_path(\"reports/evaluation_report.json\"\
+          ).read_text())\n    for k, v in report[\"candidate_test_metrics\"].items():\n\
+          \        metrics.log_metric(k, float(v))\n    metrics.log_metric(\"quality_gate_passed\"\
+          , 1.0 if passed else 0.0)\n\n    version = str(report.get(\"registered_version\"\
+          ) or \"\")\n    if passed:\n        shutil.copytree(project_dir(f\"{cfg['paths']['models_dir']}/candidate\"\
+          ), candidate_model.path,\n                        dirs_exist_ok=True)\n\
+          \        candidate_model.metadata.update({\"registered_version\": version,\n\
+          \                                         \"model_type\": report[\"candidate_model_type\"\
+          ]})\n    else:\n        os.makedirs(candidate_model.path, exist_ok=True)\n\
+          \        print(\"QUALITY GATE FAILED - the model will NOT be packaged or\
+          \ deployed\")\n    return version if passed else \"\"\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 4.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 4G
+          resourceMemoryRequest: 512M
+    exec-package-model:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - package_model
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef package_model(candidate_model: Input[Model], model_version: str,\
+          \ model_package: Output[Artifact]) -> str:\n    \"\"\"Bundle model + metadata\
+          \ + feature schema into one versioned .tar.gz and tag the registry version.\"\
+          \"\"\n    import tarfile\n\n    from mlflow import MlflowClient\n\n    from\
+          \ src.models.common import setup_mlflow\n    from src.utils.config import\
+          \ load_config\n\n    with tarfile.open(model_package.path, \"w:gz\") as\
+          \ tar:\n        tar.add(candidate_model.path, arcname=f\"air-quality-model-v{model_version}\"\
+          )\n    model_package.metadata.update({\"model_version\": model_version,\
+          \ \"format\": \"tar.gz\"})\n\n    cfg = load_config()\n    setup_mlflow(cfg)\n\
+          \    MlflowClient().set_model_version_tag(cfg[\"mlflow\"][\"registered_model_name\"\
+          ], model_version,\n                                         \"kfp_packaged\"\
+          , \"true\")\n    print(f\"Packaged model version {model_version} -> {model_package.path}\"\
+          )\n    return model_package.path\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 4.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 4G
+          resourceMemoryRequest: 512M
+    exec-preprocess:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - preprocess
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef preprocess(raw_data_key: str, train_data: Output[Dataset], val_data:\
+          \ Output[Dataset],\n               test_data: Output[Dataset], feature_schema:\
+          \ Output[Artifact]) -> int:\n    import shutil\n\n    from src.data.storage\
+          \ import download_file\n    from src.data.validation import run_validation\n\
+          \    from src.features.preprocessing import run_preprocessing\n    from\
+          \ src.utils.config import load_config, project_dir, project_path\n\n   \
+          \ cfg = load_config()\n    raw_file = project_path(f\"{cfg['data']['raw_dir']}/{cfg['data']['raw_filename']}\"\
+          )\n    download_file(raw_data_key, raw_file)\n    if not run_validation():\
+          \                         # defence in depth: never train on bad data\n\
+          \        raise RuntimeError(\"Data validation failed inside the Kubeflow\
+          \ pipeline\")\n    run_preprocessing()\n\n    processed = project_dir(cfg[\"\
+          data\"][\"processed_dir\"])\n    shutil.copyfile(processed / \"train.parquet\"\
+          , train_data.path)\n    shutil.copyfile(processed / \"val.parquet\", val_data.path)\n\
+          \    shutil.copyfile(processed / \"test.parquet\", test_data.path)\n   \
+          \ shutil.copyfile(processed / \"feature_schema.json\", feature_schema.path)\n\
+          \n    import pandas as pd\n    rows = len(pd.read_parquet(train_data.path))\n\
+          \    train_data.metadata[\"rows\"] = rows\n    return rows\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 4.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 4G
+          resourceMemoryRequest: 512M
+    exec-train:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train(model_name: str, train_data: Input[Dataset], val_data:\
+          \ Input[Dataset], test_data: Input[Dataset],\n          feature_schema:\
+          \ Input[Artifact], git_commit: str, raw_data_sha256: str,\n          metrics:\
+          \ Output[Metrics]) -> NamedTuple(\"TrainOutputs\", [(\"val_rmse\", float),\
+          \ (\"run_id\", str)]):\n    import os\n    import shutil\n    from collections\
+          \ import namedtuple\n\n    os.environ.update({\"GIT_COMMIT\": git_commit,\
+          \ \"RAW_DATA_SHA256\": raw_data_sha256, \"AQ_ORCHESTRATOR\": \"kubeflow\"\
+          })\n    from src.models.train import run_training\n    from src.utils.config\
+          \ import load_config, project_dir\n\n    processed = project_dir(load_config()[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    result = run_training(only=[model_name], summary_name=f\"\
+          training_summary_{model_name}.json\")[0]\n    for k in (\"val_rmse\", \"\
+          val_mae\", \"val_r2\", \"val_alert_recall\", \"training_duration_sec\"):\n\
+          \        metrics.log_metric(k, float(result[k]))\n    out = namedtuple(\"\
+          TrainOutputs\", [\"val_rmse\", \"run_id\"])\n    return out(float(result[\"\
+          val_rmse\"]), str(result[\"run_id\"]))\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 6.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 6G
+          resourceMemoryRequest: 512M
+    exec-train-2:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train(model_name: str, train_data: Input[Dataset], val_data:\
+          \ Input[Dataset], test_data: Input[Dataset],\n          feature_schema:\
+          \ Input[Artifact], git_commit: str, raw_data_sha256: str,\n          metrics:\
+          \ Output[Metrics]) -> NamedTuple(\"TrainOutputs\", [(\"val_rmse\", float),\
+          \ (\"run_id\", str)]):\n    import os\n    import shutil\n    from collections\
+          \ import namedtuple\n\n    os.environ.update({\"GIT_COMMIT\": git_commit,\
+          \ \"RAW_DATA_SHA256\": raw_data_sha256, \"AQ_ORCHESTRATOR\": \"kubeflow\"\
+          })\n    from src.models.train import run_training\n    from src.utils.config\
+          \ import load_config, project_dir\n\n    processed = project_dir(load_config()[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    result = run_training(only=[model_name], summary_name=f\"\
+          training_summary_{model_name}.json\")[0]\n    for k in (\"val_rmse\", \"\
+          val_mae\", \"val_r2\", \"val_alert_recall\", \"training_duration_sec\"):\n\
+          \        metrics.log_metric(k, float(result[k]))\n    out = namedtuple(\"\
+          TrainOutputs\", [\"val_rmse\", \"run_id\"])\n    return out(float(result[\"\
+          val_rmse\"]), str(result[\"run_id\"]))\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 6.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 6G
+          resourceMemoryRequest: 512M
+    exec-train-3:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train(model_name: str, train_data: Input[Dataset], val_data:\
+          \ Input[Dataset], test_data: Input[Dataset],\n          feature_schema:\
+          \ Input[Artifact], git_commit: str, raw_data_sha256: str,\n          metrics:\
+          \ Output[Metrics]) -> NamedTuple(\"TrainOutputs\", [(\"val_rmse\", float),\
+          \ (\"run_id\", str)]):\n    import os\n    import shutil\n    from collections\
+          \ import namedtuple\n\n    os.environ.update({\"GIT_COMMIT\": git_commit,\
+          \ \"RAW_DATA_SHA256\": raw_data_sha256, \"AQ_ORCHESTRATOR\": \"kubeflow\"\
+          })\n    from src.models.train import run_training\n    from src.utils.config\
+          \ import load_config, project_dir\n\n    processed = project_dir(load_config()[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    result = run_training(only=[model_name], summary_name=f\"\
+          training_summary_{model_name}.json\")[0]\n    for k in (\"val_rmse\", \"\
+          val_mae\", \"val_r2\", \"val_alert_recall\", \"training_duration_sec\"):\n\
+          \        metrics.log_metric(k, float(result[k]))\n    out = namedtuple(\"\
+          TrainOutputs\", [\"val_rmse\", \"run_id\"])\n    return out(float(result[\"\
+          val_rmse\"]), str(result[\"run_id\"]))\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 6.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 6G
+          resourceMemoryRequest: 512M
+    exec-train-4:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train(model_name: str, train_data: Input[Dataset], val_data:\
+          \ Input[Dataset], test_data: Input[Dataset],\n          feature_schema:\
+          \ Input[Artifact], git_commit: str, raw_data_sha256: str,\n          metrics:\
+          \ Output[Metrics]) -> NamedTuple(\"TrainOutputs\", [(\"val_rmse\", float),\
+          \ (\"run_id\", str)]):\n    import os\n    import shutil\n    from collections\
+          \ import namedtuple\n\n    os.environ.update({\"GIT_COMMIT\": git_commit,\
+          \ \"RAW_DATA_SHA256\": raw_data_sha256, \"AQ_ORCHESTRATOR\": \"kubeflow\"\
+          })\n    from src.models.train import run_training\n    from src.utils.config\
+          \ import load_config, project_dir\n\n    processed = project_dir(load_config()[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    result = run_training(only=[model_name], summary_name=f\"\
+          training_summary_{model_name}.json\")[0]\n    for k in (\"val_rmse\", \"\
+          val_mae\", \"val_r2\", \"val_alert_recall\", \"training_duration_sec\"):\n\
+          \        metrics.log_metric(k, float(result[k]))\n    out = namedtuple(\"\
+          TrainOutputs\", [\"val_rmse\", \"run_id\"])\n    return out(float(result[\"\
+          val_rmse\"]), str(result[\"run_id\"]))\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 6.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 6G
+          resourceMemoryRequest: 512M
+    exec-tune:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - tune
+        command:
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef tune(train_data: Input[Dataset], val_data: Input[Dataset], test_data:\
+          \ Input[Dataset],\n         feature_schema: Input[Artifact], git_commit:\
+          \ str, raw_data_sha256: str,\n         metrics: Output[Metrics]) -> NamedTuple(\"\
+          TuneOutputs\", [(\"val_rmse\", float), (\"run_id\", str)]):\n    import\
+          \ os\n    import shutil\n    from collections import namedtuple\n\n    os.environ.update({\"\
+          GIT_COMMIT\": git_commit, \"RAW_DATA_SHA256\": raw_data_sha256, \"AQ_ORCHESTRATOR\"\
+          : \"kubeflow\"})\n    from src.models.tune import run_tuning\n    from src.utils.config\
+          \ import load_config, project_dir\n\n    processed = project_dir(load_config()[\"\
+          data\"][\"processed_dir\"])\n    for art, name in [(train_data, \"train.parquet\"\
+          ), (val_data, \"val.parquet\"), (test_data, \"test.parquet\"),\n       \
+          \               (feature_schema, \"feature_schema.json\")]:\n        shutil.copyfile(art.path,\
+          \ processed / name)\n\n    final = run_tuning()[\"final_tuned_run\"]\n \
+          \   metrics.log_metric(\"val_rmse\", float(final[\"val_rmse\"]))\n    metrics.log_metric(\"\
+          val_r2\", float(final[\"val_r2\"]))\n    out = namedtuple(\"TuneOutputs\"\
+          , [\"val_rmse\", \"run_id\"])\n    return out(float(final[\"val_rmse\"]),\
+          \ str(final[\"run_id\"]))\n\n"
+        image: air-quality-ml:0.1.0
+        resources:
+          cpuLimit: 2.0
+          cpuRequest: 0.5
+          memoryLimit: 4.0
+          memoryRequest: 0.512
+          resourceCpuLimit: '2'
+          resourceCpuRequest: '0.5'
+          resourceMemoryLimit: 4G
+          resourceMemoryRequest: 512M
+pipelineInfo:
+  description: Feature engineering, parallel training, tuning, evaluation gate, registration,
+    packaging
+  name: air-quality-training-pipeline
+root:
+  dag:
+    tasks:
+      condition-1:
+        componentRef:
+          name: comp-condition-1
+        dependentTasks:
+        - evaluate
+        inputs:
+          artifacts:
+            pipelinechannel--evaluate-candidate_model:
+              taskOutputArtifact:
+                outputArtifactKey: candidate_model
+                producerTask: evaluate
+          parameters:
+            pipelinechannel--evaluate-Output:
+              taskOutputParameter:
+                outputParameterKey: Output
+                producerTask: evaluate
+        taskInfo:
+          name: quality-gate-passed
+        triggerPolicy:
+          condition: inputs.parameter_values['pipelinechannel--evaluate-Output'] !=
+            ''
+      evaluate:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-evaluate
+        dependentTasks:
+        - preprocess
+        - train
+        - train-2
+        - train-3
+        - train-4
+        - tune
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            candidate_scores:
+              runtimeValue:
+                constant:
+                  baseline_persistence: '{{$.inputs.parameters[''pipelinechannel--train-val_rmse'']}}'
+                  random_forest: '{{$.inputs.parameters[''pipelinechannel--train-3-val_rmse'']}}'
+                  ridge_regression: '{{$.inputs.parameters[''pipelinechannel--train-2-val_rmse'']}}'
+                  xgboost: '{{$.inputs.parameters[''pipelinechannel--train-4-val_rmse'']}}'
+                  xgboost_tuned: '{{$.inputs.parameters[''pipelinechannel--tune-val_rmse'']}}'
+            git_commit:
+              componentInputParameter: git_commit
+            pipelinechannel--train-2-val_rmse:
+              taskOutputParameter:
+                outputParameterKey: val_rmse
+                producerTask: train-2
+            pipelinechannel--train-3-val_rmse:
+              taskOutputParameter:
+                outputParameterKey: val_rmse
+                producerTask: train-3
+            pipelinechannel--train-4-val_rmse:
+              taskOutputParameter:
+                outputParameterKey: val_rmse
+                producerTask: train-4
+            pipelinechannel--train-val_rmse:
+              taskOutputParameter:
+                outputParameterKey: val_rmse
+                producerTask: train
+            pipelinechannel--tune-val_rmse:
+              taskOutputParameter:
+                outputParameterKey: val_rmse
+                producerTask: tune
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+        taskInfo:
+          name: C. evaluate + quality gate + register
+      preprocess:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-preprocess
+        inputs:
+          parameters:
+            raw_data_key:
+              componentInputParameter: raw_data_key
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: A. preprocess + split
+      train:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            git_commit:
+              componentInputParameter: git_commit
+            model_name:
+              runtimeValue:
+                constant: baseline_persistence
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: B. train baseline_persistence
+      train-2:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-2
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            git_commit:
+              componentInputParameter: git_commit
+            model_name:
+              runtimeValue:
+                constant: ridge_regression
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: B. train ridge_regression
+      train-3:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-3
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            git_commit:
+              componentInputParameter: git_commit
+            model_name:
+              runtimeValue:
+                constant: random_forest
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: B. train random_forest
+      train-4:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-4
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            git_commit:
+              componentInputParameter: git_commit
+            model_name:
+              runtimeValue:
+                constant: xgboost
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: B. train xgboost
+      tune:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-tune
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            feature_schema:
+              taskOutputArtifact:
+                outputArtifactKey: feature_schema
+                producerTask: preprocess
+            test_data:
+              taskOutputArtifact:
+                outputArtifactKey: test_data
+                producerTask: preprocess
+            train_data:
+              taskOutputArtifact:
+                outputArtifactKey: train_data
+                producerTask: preprocess
+            val_data:
+              taskOutputArtifact:
+                outputArtifactKey: val_data
+                producerTask: preprocess
+          parameters:
+            git_commit:
+              componentInputParameter: git_commit
+            raw_data_sha256:
+              componentInputParameter: raw_data_sha256
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 1
+        taskInfo:
+          name: B. tune xgboost
+  inputDefinitions:
+    parameters:
+      git_commit:
+        defaultValue: unknown
+        isOptional: true
+        parameterType: STRING
+      raw_data_key:
+        parameterType: STRING
+      raw_data_sha256:
+        defaultValue: unknown
+        isOptional: true
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.18.2
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-evaluate:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-package-model:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-preprocess:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-train:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-train-2:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-train-3:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-train-4:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
+        exec-tune:
+          imagePullPolicy: IfNotPresent
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: MLFLOW_TRACKING_URI
+              secretKey: MLFLOW_TRACKING_URI
+            - envVar: MLFLOW_TRACKING_USERNAME
+              secretKey: MLFLOW_TRACKING_USERNAME
+            - envVar: MLFLOW_TRACKING_PASSWORD
+              secretKey: MLFLOW_TRACKING_PASSWORD
+            - envVar: DAGSHUB_USERNAME
+              secretKey: DAGSHUB_USERNAME
+            - envVar: DAGSHUB_REPO
+              secretKey: DAGSHUB_REPO
+            - envVar: DAGSHUB_TOKEN
+              secretKey: DAGSHUB_TOKEN
+            optional: false
+            secretName: aq-credentials
+            secretNameParameter:
+              runtimeValue:
+                constant: aq-credentials
