@@ -18,7 +18,7 @@ data:
   # DATA VERSION CONTROL: v1 uses data up to 2016-02-29.
   # Later you change end_date to 2017-02-28 to create data v2 (simulates new data arriving).
   start_date: "2013-03-01"
-  end_date: "2016-02-29"
+  end_date: "2017-02-28"
 
 stations:
   - Aotizhongxin
