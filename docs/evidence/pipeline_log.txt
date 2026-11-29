@@ -1,0 +1,268 @@
+2026-11-27 23:57:56,671 | INFO    | storage | Storage OK: bucket 'air-quality-mlops' reachable, first objects: (empty)
+2026-11-27 23:59:12,956 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 01:42:55,782 | INFO    | ingestion | Downloading dataset (attempt 1/3): https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip
+2026-11-28 01:45:13,564 | INFO    | ingestion | Downloaded 8.2 MB
+2026-11-28 01:45:17,130 | INFO    | ingestion | Found 12 station files: PRSA_Data_Aotizhongxin_20130301-20170228.csv, PRSA_Data_Changping_20130301-20170228.csv, PRSA_Data_Dingling_20130301-20170228.csv, PRSA_Data_Dongsi_20130301-20170228.csv, PRSA_Data_Guanyuan_20130301-20170228.csv, PRSA_Data_Gucheng_20130301-20170228.csv, PRSA_Data_Huairou_20130301-20170228.csv, PRSA_Data_Nongzhanguan_20130301-20170228.csv, PRSA_Data_Shunyi_20130301-20170228.csv, PRSA_Data_Tiantan_20130301-20170228.csv, PRSA_Data_Wanliu_20130301-20170228.csv, PRSA_Data_Wanshouxigong_20130301-20170228.csv
+2026-11-28 01:45:31,031 | INFO    | ingestion | Saved 315648 rows x 14 columns -> C:\mlops\air-quality-mlops\data\raw\beijing_air_quality_raw.csv
+2026-11-28 01:45:31,032 | INFO    | ingestion | Date range: 2013-03-01 00:00:00 to 2016-02-29 23:00:00
+2026-11-28 01:45:31,034 | INFO    | ingestion | Ingestion summary written to C:\mlops\air-quality-mlops\reports\ingestion_summary.json
+2026-11-28 01:53:26,788 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-28 01:53:26,789 | INFO    | validation | missing_value_fraction              PASSED
+2026-11-28 01:53:26,789 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-28 01:53:26,791 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-28 01:53:26,795 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-28 01:53:26,801 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 01:53:26,805 | INFO    | validation | DATA VALIDATION PASSED
+2026-11-28 02:33:26,335 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-28 02:33:26,342 | INFO    | validation | missing_value_fraction              FAILED
+2026-11-28 02:33:26,344 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-28 02:33:26,348 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-28 02:33:26,360 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-28 02:33:26,364 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 02:33:26,375 | ERROR   | validation | DATA VALIDATION FAILED - see C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 02:34:46,718 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-28 02:34:46,718 | INFO    | validation | missing_value_fraction              PASSED
+2026-11-28 02:34:46,720 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-28 02:34:46,720 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-28 02:34:46,722 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-28 02:34:46,722 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 02:34:46,722 | INFO    | validation | DATA VALIDATION PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | missing_value_fraction              PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-28 02:36:00,051 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 02:36:00,051 | INFO    | validation | DATA VALIDATION PASSED
+2026-11-28 02:37:32,046 | INFO    | eda | EDA figures saved in C:\mlops\air-quality-mlops\reports\figures
+2026-11-28 02:37:32,046 | INFO    | eda | Hours with PM2.5 >= 75: 39.4%
+2026-11-28 02:37:32,046 | INFO    | eda | Profile written to C:\mlops\air-quality-mlops\reports\data_profile.json
+2026-11-28 03:08:10,960 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-28 03:08:10,961 | INFO    | validation | missing_value_fraction              PASSED
+2026-11-28 03:08:10,961 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-28 03:08:10,963 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-28 03:08:10,964 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-28 03:08:10,965 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-28 03:08:10,966 | INFO    | validation | DATA VALIDATION PASSED
+2026-11-28 03:08:15,595 | INFO    | preprocessing | Loaded raw data: 315648 rows
+2026-11-28 03:08:18,272 | INFO    | preprocessing | Feature table: 294970 rows x 46 columns (rows dropped due to gaps: 20678)
+2026-11-28 03:08:19,269 | INFO    | preprocessing | train  202650 rows  2013-03-02 00:00:00 -> 2015-04-08 02:00:00
+2026-11-28 03:08:19,414 | INFO    | preprocessing | val     45749 rows  2015-04-08 09:00:00 -> 2015-09-18 21:00:00
+2026-11-28 03:08:19,599 | INFO    | preprocessing | test    46433 rows  2015-09-19 04:00:00 -> 2016-02-29 17:00:00
+2026-11-28 03:08:19,602 | INFO    | preprocessing | Feature schema written to C:\mlops\air-quality-mlops\data\processed\feature_schema.json
+2026-11-28 03:08:46,679 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 03:08:46,843 | INFO    | models | Train rows: 202650 | Val rows: 45749 | Features: 43
+2026-11-28 03:09:26,780 | INFO    | models | baseline_persistence   val_RMSE=36.222 val_MAE=23.722 val_R2=0.422 alert_recall=0.696 (0.0s)
+2026-11-28 03:09:51,132 | INFO    | models | ridge_regression       val_RMSE=34.250 val_MAE=24.441 val_R2=0.483 alert_recall=0.703 (0.3s)
+2026-11-28 03:12:24,350 | INFO    | models | random_forest          val_RMSE=31.383 val_MAE=21.418 val_R2=0.566 alert_recall=0.783 (66.3s)
+2026-11-28 03:13:09,085 | INFO    | models | xgboost                val_RMSE=31.048 val_MAE=21.022 val_R2=0.575 alert_recall=0.783 (16.0s)
+2026-11-28 03:13:09,926 | INFO    | models | Best model on validation: xgboost (val_RMSE=31.048)
+2026-11-28 03:13:09,927 | INFO    | models | Training summary written to C:\mlops\air-quality-mlops\reports\training_summary.json
+2026-11-28 03:13:33,752 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 03:14:24,654 | INFO    | models | trial_01               val_RMSE=31.300 val_MAE=21.256 val_R2=0.568 alert_recall=0.775 (44.7s)
+2026-11-28 03:14:43,378 | INFO    | models | trial_02               val_RMSE=31.138 val_MAE=21.124 val_R2=0.573 alert_recall=0.780 (14.5s)
+2026-11-28 03:15:14,215 | INFO    | models | trial_03               val_RMSE=31.187 val_MAE=21.153 val_R2=0.572 alert_recall=0.778 (27.3s)
+2026-11-28 03:15:47,698 | INFO    | models | trial_04               val_RMSE=31.162 val_MAE=21.127 val_R2=0.572 alert_recall=0.776 (28.9s)
+2026-11-28 03:16:04,698 | INFO    | models | trial_05               val_RMSE=31.197 val_MAE=21.211 val_R2=0.571 alert_recall=0.774 (13.3s)
+2026-11-28 03:16:30,299 | INFO    | models | trial_06               val_RMSE=31.083 val_MAE=21.071 val_R2=0.574 alert_recall=0.777 (20.8s)
+2026-11-28 03:17:05,220 | INFO    | models | trial_07               val_RMSE=31.088 val_MAE=21.104 val_R2=0.574 alert_recall=0.775 (26.8s)
+2026-11-28 03:18:16,386 | INFO    | models | trial_08               val_RMSE=31.116 val_MAE=21.086 val_R2=0.573 alert_recall=0.775 (66.7s)
+2026-11-28 03:18:48,131 | INFO    | models | trial_09               val_RMSE=31.035 val_MAE=21.083 val_R2=0.576 alert_recall=0.783 (24.8s)
+2026-11-28 03:19:26,019 | INFO    | models | trial_10               val_RMSE=31.142 val_MAE=21.106 val_R2=0.573 alert_recall=0.781 (33.2s)
+2026-11-28 03:19:30,602 | INFO    | models | Best trial: trial_09 val_RMSE=31.035 params={'max_depth': 8, 'learning_rate': 0.03, 'subsample': 1.0, 'colsample_bytree': 0.8, 'min_child_weight': 10, 'reg_lambda': 0.5}
+2026-11-28 03:20:53,890 | INFO    | models | xgboost_tuned          val_RMSE=31.035 val_MAE=21.083 val_R2=0.576 alert_recall=0.783 (25.8s)
+2026-11-28 03:20:54,608 | INFO    | models | Tuning summary written to C:\mlops\air-quality-mlops\reports\tuning_summary.json
+2026-11-28 03:21:37,336 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 03:21:38,326 | INFO    | models | Best candidate: run 'xgboost_tuned' (xgboost) val_RMSE=31.035
+2026-11-28 03:21:46,103 | INFO    | models | Quality gate min_test_r2        value=0.62116  required >= 0.5   PASSED
+2026-11-28 03:21:46,104 | INFO    | models | Quality gate rmse_vs_baseline   value=0.9177   required <= 0.95  PASSED
+2026-11-28 03:21:46,105 | INFO    | models | Quality gate min_alert_recall   value=0.88376  required >= 0.6   PASSED
+2026-11-28 03:22:07,377 | INFO    | models | QUALITY GATE PASSED -> registered 'air-quality-pm25-forecaster' version 1 (alias: candidate)
+2026-11-28 03:22:07,379 | INFO    | models | Exported to models/candidate/
+2026-11-28 03:22:08,633 | INFO    | models | Evaluation report written to C:\mlops\air-quality-mlops\reports\evaluation_report.json
+2026-11-28 03:22:33,354 | INFO    | report | Model comparison written to C:\mlops\air-quality-mlops\reports\model_comparison.md
+2026-11-28 20:31:17,360 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 20:31:23,497 | INFO    | models | Best candidate: run 'xgboost_tuned' (xgboost) val_RMSE=31.035
+2026-11-28 20:31:33,788 | INFO    | models | Quality gate min_test_r2        value=0.62116  required >= 0.99  FAILED
+2026-11-28 20:31:33,790 | INFO    | models | Quality gate rmse_vs_baseline   value=0.9177   required <= 0.95  PASSED
+2026-11-28 20:31:33,791 | INFO    | models | Quality gate min_alert_recall   value=0.88376  required >= 0.6   PASSED
+2026-11-28 20:31:45,615 | ERROR   | models | QUALITY GATE FAILED -> model NOT registered and must not be deployed
+2026-11-28 20:31:46,943 | INFO    | models | Evaluation report written to C:\mlops\air-quality-mlops\reports\evaluation_report.json
+2026-11-28 20:36:30,193 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-28 20:36:49,375 | INFO    | models | Version 1 is now CHAMPION and exported to models/champion/
+2026-11-28 20:37:09,824 | INFO    | predict | Model air-quality-pm25-forecaster v1 (xgboost), horizon 6h, alert threshold 75.0 ug/m3
+2026-11-28 20:37:09,846 | INFO    | predict | Stations with ALERT: 8 / 12
+2026-11-29 13:55:55,561 | INFO    | ingestion | Zip already present, skipping download: C:\mlops\air-quality-mlops\data\external\beijing_multi_site_air_quality.zip
+2026-11-29 13:55:57,406 | INFO    | ingestion | Found 12 station files: PRSA_Data_Aotizhongxin_20130301-20170228.csv, PRSA_Data_Changping_20130301-20170228.csv, PRSA_Data_Dingling_20130301-20170228.csv, PRSA_Data_Dongsi_20130301-20170228.csv, PRSA_Data_Guanyuan_20130301-20170228.csv, PRSA_Data_Gucheng_20130301-20170228.csv, PRSA_Data_Huairou_20130301-20170228.csv, PRSA_Data_Nongzhanguan_20130301-20170228.csv, PRSA_Data_Shunyi_20130301-20170228.csv, PRSA_Data_Tiantan_20130301-20170228.csv, PRSA_Data_Wanliu_20130301-20170228.csv, PRSA_Data_Wanshouxigong_20130301-20170228.csv
+2026-11-29 13:56:06,138 | INFO    | ingestion | Saved 420768 rows x 14 columns -> C:\mlops\air-quality-mlops\data\raw\beijing_air_quality_raw.csv
+2026-11-29 13:56:06,139 | INFO    | ingestion | Date range: 2013-03-01 00:00:00 to 2017-02-28 23:00:00
+2026-11-29 13:56:06,140 | INFO    | ingestion | Ingestion summary written to C:\mlops\air-quality-mlops\reports\ingestion_summary.json
+2026-11-29 13:57:09,521 | INFO    | validation | schema_types_ranges_categories      PASSED
+2026-11-29 13:57:09,521 | INFO    | validation | missing_value_fraction              PASSED
+2026-11-29 13:57:09,525 | INFO    | validation | no_duplicate_station_timestamps     PASSED
+2026-11-29 13:57:09,525 | INFO    | validation | row_count_and_station_coverage      PASSED
+2026-11-29 13:57:09,525 | INFO    | validation | hourly_continuity_info              PASSED
+2026-11-29 13:57:09,525 | INFO    | validation | Validation report written to C:\mlops\air-quality-mlops\reports\validation_report.json
+2026-11-29 13:57:09,528 | INFO    | validation | DATA VALIDATION PASSED
+2026-11-29 13:57:15,915 | INFO    | preprocessing | Loaded raw data: 420768 rows
+2026-11-29 13:57:22,980 | INFO    | preprocessing | Feature table: 396461 rows x 46 columns (rows dropped due to gaps: 24307)
+2026-11-29 13:57:25,584 | INFO    | preprocessing | train  273962 rows  2013-03-02 00:00:00 -> 2015-12-18 11:00:00
+2026-11-29 13:57:26,074 | INFO    | preprocessing | val     61404 rows  2015-12-18 18:00:00 -> 2016-07-23 18:00:00
+2026-11-29 13:57:26,413 | INFO    | preprocessing | test    60963 rows  2016-07-24 01:00:00 -> 2017-02-28 17:00:00
+2026-11-29 13:57:26,427 | INFO    | preprocessing | Feature schema written to C:\mlops\air-quality-mlops\data\processed\feature_schema.json
+2026-11-29 13:58:39,943 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 13:58:40,347 | INFO    | models | Train rows: 273962 | Val rows: 61404 | Features: 43
+2026-11-29 13:59:53,682 | INFO    | models | baseline_persistence   val_RMSE=57.861 val_MAE=31.060 val_R2=0.494 alert_recall=0.728 (0.0s)
+2026-11-29 14:00:31,465 | INFO    | models | ridge_regression       val_RMSE=51.928 val_MAE=30.126 val_R2=0.592 alert_recall=0.763 (0.8s)
+2026-11-29 14:05:48,839 | INFO    | models | random_forest          val_RMSE=51.416 val_MAE=28.713 val_R2=0.600 alert_recall=0.804 (182.1s)
+2026-11-29 14:06:50,141 | INFO    | models | xgboost                val_RMSE=50.256 val_MAE=28.263 val_R2=0.618 alert_recall=0.806 (22.5s)
+2026-11-29 14:06:50,967 | INFO    | models | Best model on validation: xgboost (val_RMSE=50.256)
+2026-11-29 14:06:50,969 | INFO    | models | Training summary written to C:\mlops\air-quality-mlops\reports\training_summary.json
+2026-11-29 14:07:33,015 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 14:08:36,323 | INFO    | models | trial_01               val_RMSE=49.386 val_MAE=27.992 val_R2=0.631 alert_recall=0.808 (49.2s)
+2026-11-29 14:08:58,340 | INFO    | models | trial_02               val_RMSE=49.938 val_MAE=28.209 val_R2=0.623 alert_recall=0.810 (15.4s)
+2026-11-29 14:09:26,291 | INFO    | models | trial_03               val_RMSE=49.415 val_MAE=27.970 val_R2=0.631 alert_recall=0.807 (15.7s)
+2026-11-29 14:10:09,714 | INFO    | models | trial_04               val_RMSE=49.803 val_MAE=28.060 val_R2=0.625 alert_recall=0.809 (32.2s)
+2026-11-29 14:10:35,531 | INFO    | models | trial_05               val_RMSE=49.967 val_MAE=28.121 val_R2=0.623 alert_recall=0.807 (14.0s)
+2026-11-29 14:11:03,983 | INFO    | models | trial_06               val_RMSE=49.651 val_MAE=28.069 val_R2=0.627 alert_recall=0.807 (22.8s)
+2026-11-29 14:11:37,266 | INFO    | models | trial_07               val_RMSE=49.938 val_MAE=28.402 val_R2=0.623 alert_recall=0.805 (26.7s)
+2026-11-29 14:12:13,804 | INFO    | models | trial_08               val_RMSE=49.537 val_MAE=28.057 val_R2=0.629 alert_recall=0.805 (30.4s)
+2026-11-29 14:12:56,442 | INFO    | models | trial_09               val_RMSE=50.128 val_MAE=28.200 val_R2=0.620 alert_recall=0.806 (35.0s)
+2026-11-29 14:13:47,008 | INFO    | models | trial_10               val_RMSE=50.600 val_MAE=28.404 val_R2=0.613 alert_recall=0.806 (44.0s)
+2026-11-29 14:13:48,645 | INFO    | models | Best trial: trial_01 val_RMSE=49.386 params={'max_depth': 4, 'learning_rate': 0.03, 'subsample': 1.0, 'colsample_bytree': 0.8, 'min_child_weight': 1, 'reg_lambda': 0.5}
+2026-11-29 14:15:53,790 | INFO    | models | xgboost_tuned          val_RMSE=49.386 val_MAE=27.992 val_R2=0.631 alert_recall=0.808 (56.1s)
+2026-11-29 14:15:54,800 | INFO    | models | Tuning summary written to C:\mlops\air-quality-mlops\reports\tuning_summary.json
+2026-11-29 14:16:35,970 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 14:16:37,226 | INFO    | models | Best candidate: run 'xgboost_tuned' (xgboost) val_RMSE=49.386
+2026-11-29 14:16:51,120 | INFO    | models | Current champion v1 on same test set: RMSE=56.809
+2026-11-29 14:16:51,121 | INFO    | models | Quality gate min_test_r2        value=0.6612   required >= 0.5   PASSED
+2026-11-29 14:16:51,123 | INFO    | models | Quality gate rmse_vs_baseline   value=0.8816   required <= 0.95  PASSED
+2026-11-29 14:16:51,124 | INFO    | models | Quality gate min_alert_recall   value=0.857    required >= 0.6   PASSED
+2026-11-29 14:17:17,458 | INFO    | models | QUALITY GATE PASSED -> registered 'air-quality-pm25-forecaster' version 2 (alias: candidate)
+2026-11-29 14:17:17,460 | INFO    | models | Exported to models/candidate/
+2026-11-29 14:17:19,085 | INFO    | models | Evaluation report written to C:\mlops\air-quality-mlops\reports\evaluation_report.json
+2026-11-29 14:17:44,411 | INFO    | report | Model comparison written to C:\mlops\air-quality-mlops\reports\model_comparison.md
+2026-11-29 15:53:00,906 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 15:53:03,246 | INFO    | models | Candidate v2 RMSE 54.047 <= champion RMSE 56.809 -> promoting
+2026-11-29 15:53:17,903 | INFO    | models | Version 2 is now CHAMPION and exported to models/champion/
+2026-11-29 16:49:15,363 | INFO    | ingestion | Zip already present, skipping download: C:\mlops\air-quality-mlops\data\external\beijing_multi_site_air_quality.zip
+2026-11-29 16:49:17,281 | INFO    | ingestion | Found 12 station files: PRSA_Data_Aotizhongxin_20130301-20170228.csv, PRSA_Data_Changping_20130301-20170228.csv, PRSA_Data_Dingling_20130301-20170228.csv, PRSA_Data_Dongsi_20130301-20170228.csv, PRSA_Data_Guanyuan_20130301-20170228.csv, PRSA_Data_Gucheng_20130301-20170228.csv, PRSA_Data_Huairou_20130301-20170228.csv, PRSA_Data_Nongzhanguan_20130301-20170228.csv, PRSA_Data_Shunyi_20130301-20170228.csv, PRSA_Data_Tiantan_20130301-20170228.csv, PRSA_Data_Wanliu_20130301-20170228.csv, PRSA_Data_Wanshouxigong_20130301-20170228.csv
+2026-11-29 16:49:25,024 | INFO    | ingestion | Saved 368640 rows x 14 columns -> C:\mlops\air-quality-mlops\data\raw\beijing_air_quality_raw.csv
+2026-11-29 16:49:25,025 | INFO    | ingestion | Date range: 2013-03-01 00:00:00 to 2016-08-31 23:00:00
+2026-11-29 16:49:25,026 | INFO    | ingestion | Ingestion summary written to C:\mlops\air-quality-mlops\reports\ingestion_summary.json
+2026-11-29 16:49:41,222 | INFO    | ingestion | Zip already present, skipping download: C:\mlops\air-quality-mlops\data\external\beijing_multi_site_air_quality.zip
+2026-11-29 16:49:42,869 | INFO    | ingestion | Found 12 station files: PRSA_Data_Aotizhongxin_20130301-20170228.csv, PRSA_Data_Changping_20130301-20170228.csv, PRSA_Data_Dingling_20130301-20170228.csv, PRSA_Data_Dongsi_20130301-20170228.csv, PRSA_Data_Guanyuan_20130301-20170228.csv, PRSA_Data_Gucheng_20130301-20170228.csv, PRSA_Data_Huairou_20130301-20170228.csv, PRSA_Data_Nongzhanguan_20130301-20170228.csv, PRSA_Data_Shunyi_20130301-20170228.csv, PRSA_Data_Tiantan_20130301-20170228.csv, PRSA_Data_Wanliu_20130301-20170228.csv, PRSA_Data_Wanshouxigong_20130301-20170228.csv
+2026-11-29 16:49:50,183 | INFO    | ingestion | Saved 394848 rows x 14 columns -> C:\mlops\air-quality-mlops\data\raw\beijing_air_quality_raw.csv
+2026-11-29 16:49:50,184 | INFO    | ingestion | Date range: 2013-03-01 00:00:00 to 2016-11-30 23:00:00
+2026-11-29 16:49:50,185 | INFO    | ingestion | Ingestion summary written to C:\mlops\air-quality-mlops\reports\ingestion_summary.json
+2026-11-29 17:35:34,019 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 17:35:40,054 | INFO    | models | version 1   aliases=-                      test_rmse=64.24581  data_end=2016-02-29 commit=10f04c3d
+2026-11-29 17:35:40,055 | INFO    | models | version 2   aliases=candidate,champion     test_rmse=54.04702  data_end=2017-02-28 commit=2bc89b11
+2026-11-29 17:37:45,089 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 17:37:54,212 | INFO    | models | Version 1 is now CHAMPION and exported to models/champion/
+2026-11-29 17:38:17,038 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-29 17:38:17,858 | INFO    | models | version 1   aliases=champion               test_rmse=64.24581  data_end=2016-02-29 commit=10f04c3d
+2026-11-29 17:38:17,860 | INFO    | models | version 2   aliases=candidate              test_rmse=54.04702  data_end=2017-02-28 commit=2bc89b11
+2026-11-29 19:18:35,585 | INFO    | storage | Uploaded data/raw/beijing_air_quality_raw.csv -> s3://air-quality-mlops/raw/manual/beijing_air_quality_raw.csv
+2026-11-29 19:18:49,279 | INFO    | kfp-submit | Submitted Kubeflow run 'air-quality-20261129-191847' (id 6f600468-65db-4c1a-8546-c88971d79528)
+2026-11-29 19:18:49,280 | INFO    | kfp-submit | Watch it at: http://localhost:8888/#/runs/details/6f600468-65db-4c1a-8546-c88971d79528
+2026-11-29 20:12:22,496 | INFO    | kfp-submit | Kubeflow run finished with state: FAILED
+2026-11-29 20:59:41,731 | INFO    | kfp-submit | Submitted Kubeflow run 'air-quality-20261129-205937' (id ec67965d-02a0-488b-b679-d43556788d95)
+2026-11-29 20:59:41,734 | INFO    | kfp-submit | Watch it at: http://localhost:8888/#/runs/details/ec67965d-02a0-488b-b679-d43556788d95
+2026-11-29 21:07:15,154 | ERROR   | kfp-submit | KUBEFLOW SUBMISSION FAILED: HTTPConnectionPool(host='localhost', port=8888): Max retries exceeded with url: /apis/v2beta1/runs/ec67965d-02a0-488b-b679-d43556788d95 (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8888): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+Traceback (most recent call last):
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connection.py", line 567, in request
+    self.endheaders()
+  File "C:\Users\eesha\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1298, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\eesha\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1058, in _send_output
+    self.send(msg)
+  File "C:\Users\eesha\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 996, in send
+    self.connect()
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=8888): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\mlops\air-quality-mlops\pipelines\kubeflow\run_pipeline.py", line 53, in main
+    state = submit(args.raw_key, args.raw_sha256, wait=args.wait, enable_caching=args.cache)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\pipelines\kubeflow\run_pipeline.py", line 39, in submit
+    result = client.wait_for_run_completion(run.run_id, timeout=timeout_min * 60, sleep_duration=15)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp\client\client.py", line 1468, in wait_for_run_completion
+    get_run_response = self._run_api.run_service_get_run(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\api\run_service_api.py", line 465, in run_service_get_run
+    return self.run_service_get_run_with_http_info(run_id, **kwargs)  # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\api\run_service_api.py", line 550, in run_service_get_run_with_http_info
+    return self.api_client.call_api(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\api_client.py", line 364, in call_api
+    return self.__call_api(resource_path, method,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\api_client.py", line 181, in __call_api
+    response_data = self.request(
+                    ^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\api_client.py", line 389, in request
+    return self.rest_client.GET(url,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\rest.py", line 230, in GET
+    return self.request("GET", url,
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\kfp_server_api\rest.py", line 208, in request
+    r = self.pool_manager.request(method, url,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\_request_methods.py", line 135, in request
+    return self.request_encode_url(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\poolmanager.py", line 459, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\mlops\air-quality-mlops\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=8888): Max retries exceeded with url: /apis/v2beta1/runs/ec67965d-02a0-488b-b679-d43556788d95 (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8888): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-11-30 01:04:46,799 | INFO    | models | MLflow tracking URI: https://dagshub.com/eeshakhurram/air-quality-mlops.mlflow | experiment: air-quality-pm25-forecasting
+2026-11-30 01:04:49,669 | INFO    | models | version 1   aliases=champion               test_rmse=64.24581  data_end=2016-02-29 commit=10f04c3d
+2026-11-30 01:04:49,669 | INFO    | models | version 2   aliases=-                      test_rmse=54.04702  data_end=2017-02-28 commit=2bc89b11
+2026-11-30 01:04:49,669 | INFO    | models | version 3   aliases=-                      test_rmse=54.04702  data_end=2017-02-28 commit=25a22daf
+2026-11-30 01:04:49,671 | INFO    | models | version 4   aliases=candidate              test_rmse=54.04702  data_end=2017-02-28 commit=25a22daf
