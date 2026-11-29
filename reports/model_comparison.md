@@ -1,16 +1,16 @@
 # Model comparison and selection
 
-Data: UCI Beijing Multi-Site Air Quality (id 501), up to 2016-02-29. Target: PM2.5 6 hours ahead. Alert threshold: 75 ug/m3.
+Data: UCI Beijing Multi-Site Air Quality (id 501), up to 2017-02-28. Target: PM2.5 6 hours ahead. Alert threshold: 75 ug/m3.
 
 ## Validation results (all candidates)
 
 | Run | Model | val RMSE | val MAE | val R2 | alert recall | alert precision | train time (s) |
 |---|---|---|---|---|---|---|---|
-| xgboost_tuned | xgboost | 31.035 | 21.083 | 0.576 | 0.783 | 0.697 | 25.8 |
-| xgboost | xgboost | 31.048 | 21.022 | 0.575 | 0.783 | 0.697 | 16.0 |
-| random_forest | random_forest | 31.383 | 21.418 | 0.566 | 0.783 | 0.690 | 66.3 |
-| ridge_regression | ridge_regression | 34.250 | 24.441 | 0.483 | 0.703 | 0.698 | 0.3 |
-| baseline_persistence | baseline_persistence | 36.222 | 23.722 | 0.422 | 0.696 | 0.694 | 0.0 |
+| xgboost_tuned | xgboost | 49.386 | 27.992 | 0.631 | 0.808 | 0.711 | 56.1 |
+| xgboost | xgboost | 50.256 | 28.263 | 0.618 | 0.806 | 0.712 | 22.5 |
+| random_forest | random_forest | 51.416 | 28.713 | 0.600 | 0.804 | 0.705 | 182.1 |
+| ridge_regression | ridge_regression | 51.928 | 30.126 | 0.592 | 0.763 | 0.712 | 0.8 |
+| baseline_persistence | baseline_persistence | 57.861 | 31.060 | 0.494 | 0.728 | 0.730 | 0.0 |
 
 ## Selected model on the untouched test set
 
@@ -18,21 +18,21 @@ Selected: **xgboost_tuned** (xgboost), chosen because it has the lowest validati
 
 | Metric | Selected model | Persistence baseline |
 |---|---|---|
-| test_rmse | 64.246 | 70.008 |
-| test_mae | 34.395 | 36.131 |
-| test_r2 | 0.621 | 0.550 |
-| test_alert_recall | 0.884 | 0.808 |
-| test_alert_precision | 0.766 | 0.809 |
-| test_alert_f1 | 0.821 | 0.808 |
+| test_rmse | 54.047 | 61.302 |
+| test_mae | 31.417 | 35.078 |
+| test_r2 | 0.661 | 0.564 |
+| test_alert_recall | 0.857 | 0.780 |
+| test_alert_precision | 0.771 | 0.779 |
+| test_alert_f1 | 0.812 | 0.779 |
 
-The selected model's RMSE is 8.2% lower than the persistence baseline.
+The selected model's RMSE is 11.8% lower than the persistence baseline.
 
 ## Quality gate: PASSED
 
 | Check | Value | Required | Result |
 |---|---|---|---|
-| min_test_r2 | 0.62116 | >= 0.5 | PASSED |
-| rmse_vs_baseline | 0.9177 | <= 0.95 | PASSED |
-| min_alert_recall | 0.88376 | >= 0.6 | PASSED |
+| min_test_r2 | 0.6612 | >= 0.5 | PASSED |
+| rmse_vs_baseline | 0.8816 | <= 0.95 | PASSED |
+| min_alert_recall | 0.857 | >= 0.6 | PASSED |
 
-Registered model version: 1
+Registered model version: 2

@@ -1,6 +1,6 @@
 {
-  "validated_at_utc": "2026-11-27T22:08:10.953219+00:00",
-  "rows": 315648,
+  "validated_at_utc": "2026-11-29T08:57:09.517947+00:00",
+  "rows": 420768,
   "columns": [
     "datetime",
     "station",
@@ -19,7 +19,7 @@
   ],
   "date_range": [
     "2013-03-01 00:00:00",
-    "2016-02-29 23:00:00"
+    "2017-02-28 23:00:00"
   ],
   "overall_passed": true,
   "checks": [
@@ -35,18 +35,18 @@
         "missing_fraction": {
           "datetime": 0.0,
           "station": 0.0,
-          "pm25": 0.02019,
-          "pm10": 0.01462,
-          "so2": 0.02214,
-          "no2": 0.0306,
-          "co": 0.05736,
-          "o3": 0.03224,
-          "temp": 0.00057,
-          "pres": 0.00057,
-          "dewp": 0.00058,
-          "rain": 0.00056,
-          "wd": 0.00214,
-          "wspm": 0.00056
+          "pm25": 0.02077,
+          "pm10": 0.01533,
+          "so2": 0.02144,
+          "no2": 0.02879,
+          "co": 0.0492,
+          "o3": 0.03155,
+          "temp": 0.00095,
+          "pres": 0.00093,
+          "dewp": 0.00096,
+          "rain": 0.00093,
+          "wd": 0.00433,
+          "wspm": 0.00076
         },
         "columns_over_limit": {}
       }
@@ -62,7 +62,7 @@
       "check": "row_count_and_station_coverage",
       "passed": true,
       "details": {
-        "rows": 315648,
+        "rows": 420768,
         "min_rows": 10000,
         "missing_stations": []
       }
@@ -71,8 +71,8 @@
       "check": "hourly_continuity_info",
       "passed": true,
       "details": {
-        "expected_rows_per_station": 26304,
-        "min_rows_any_station": 26304
+        "expected_rows_per_station": 35064,
+        "min_rows_any_station": 35064
       }
     }
   ]

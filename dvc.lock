@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw
       hash: md5
-      md5: fedf7d4d5f6fb42bcd92c67b17d6a061.dir
-      size: 28177710
+      md5: c5bff7ffb29ddee64b0558426da40974.dir
+      size: 37538967
       nfiles: 1
     - path: src/data/validation.py
       hash: md5
@@ -80,19 +80,19 @@ stages:
     outs:
     - path: reports/validation_report.json
       hash: md5
-      md5: 932ba1d08696eca32319d8634b07e89e
+      md5: 70b9863dae17960a45cb8b32498c30e8
       size: 1628
   preprocess:
     cmd: python -m src.features.preprocessing
     deps:
     - path: data/raw
       hash: md5
-      md5: fedf7d4d5f6fb42bcd92c67b17d6a061.dir
-      size: 28177710
+      md5: c5bff7ffb29ddee64b0558426da40974.dir
+      size: 37538967
       nfiles: 1
     - path: reports/validation_report.json
       hash: md5
-      md5: 932ba1d08696eca32319d8634b07e89e
+      md5: 70b9863dae17960a45cb8b32498c30e8
       size: 1628
     - path: src/features/preprocessing.py
       hash: md5
@@ -148,16 +148,16 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
-      size: 16144951
+      md5: a7f357c0afb6af07acdcbe03c82ea19c.dir
+      size: 21869135
       nfiles: 4
   train:
     cmd: python -m src.models.train
     deps:
     - path: data/processed
       hash: md5
-      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
-      size: 16144951
+      md5: a7f357c0afb6af07acdcbe03c82ea19c.dir
+      size: 21869135
       nfiles: 4
     - path: src/models/baselines.py
       hash: md5
@@ -205,15 +205,15 @@ stages:
     outs:
     - path: reports/training_summary.json
       hash: md5
-      md5: 6a413225b88a7965aed459aeb78d9ef1
-      size: 1739
+      md5: 7448758730088041a71dd1ba9b6f4e5c
+      size: 1740
   tune:
     cmd: python -m src.models.tune
     deps:
     - path: data/processed
       hash: md5
-      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
-      size: 16144951
+      md5: a7f357c0afb6af07acdcbe03c82ea19c.dir
+      size: 21869135
       nfiles: 4
     - path: src/models/train.py
       hash: md5
@@ -264,24 +264,24 @@ stages:
     outs:
     - path: reports/tuning_summary.json
       hash: md5
-      md5: 333d59f65175df949d9195b59ecba5c3
-      size: 7941
+      md5: 2ea41942abd7595671b7ef649013d3b6
+      size: 7938
   evaluate:
     cmd: python -m src.models.evaluate
     deps:
     - path: data/processed
       hash: md5
-      md5: 6dd56bc16f9b3b115ac3a5751d61e067.dir
-      size: 16144951
+      md5: a7f357c0afb6af07acdcbe03c82ea19c.dir
+      size: 21869135
       nfiles: 4
     - path: reports/training_summary.json
       hash: md5
-      md5: 6a413225b88a7965aed459aeb78d9ef1
-      size: 1739
+      md5: 7448758730088041a71dd1ba9b6f4e5c
+      size: 1740
     - path: reports/tuning_summary.json
       hash: md5
-      md5: 333d59f65175df949d9195b59ecba5c3
-      size: 7941
+      md5: 2ea41942abd7595671b7ef649013d3b6
+      size: 7938
     - path: src/models/evaluate.py
       hash: md5
       md5: c3cb835509181c740674471298706ed4
@@ -297,28 +297,28 @@ stages:
     outs:
     - path: models/candidate
       hash: md5
-      md5: 04b798b3ff279bb3a7bf6a0ac414c2f8.dir
-      size: 3782474
+      md5: dcade8d3b901f448e58a66c6ac87e134.dir
+      size: 1169614
       nfiles: 4
     - path: reports/evaluation_report.json
       hash: md5
-      md5: a0bea0d8211aab5713a13fa9a3c083eb
-      size: 1340
+      md5: 17dc483a63167215a8f65defedcb1f58
+      size: 1557
   report:
     cmd: python -m src.models.report
     deps:
     - path: reports/evaluation_report.json
       hash: md5
-      md5: a0bea0d8211aab5713a13fa9a3c083eb
-      size: 1340
+      md5: 17dc483a63167215a8f65defedcb1f58
+      size: 1557
     - path: reports/training_summary.json
       hash: md5
-      md5: 6a413225b88a7965aed459aeb78d9ef1
-      size: 1739
+      md5: 7448758730088041a71dd1ba9b6f4e5c
+      size: 1740
     - path: reports/tuning_summary.json
       hash: md5
-      md5: 333d59f65175df949d9195b59ecba5c3
-      size: 7941
+      md5: 2ea41942abd7595671b7ef649013d3b6
+      size: 7938
     - path: src/models/report.py
       hash: md5
       md5: c71da2384d1afc132435005e6790a282
@@ -326,5 +326,5 @@ stages:
     outs:
     - path: reports/model_comparison.md
       hash: md5
-      md5: 42e5de1da6c51e92c2faf5159cac7877
-      size: 1513
+      md5: 6cb8fc6bbf09dd90216ad59ea5e257b8
+      size: 1512

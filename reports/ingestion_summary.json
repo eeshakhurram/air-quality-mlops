@@ -1,11 +1,11 @@
 {
-  "created_at_utc": "2026-11-27T20:45:30.879771+00:00",
+  "created_at_utc": "2026-11-29T08:56:06.044712+00:00",
   "source": "UCI Beijing Multi-Site Air Quality (id 501)",
   "source_url": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
   "license": "CC BY 4.0",
   "start_date": "2013-03-01",
-  "end_date": "2016-02-29",
-  "rows": 315648,
+  "end_date": "2017-02-28",
+  "rows": 420768,
   "stations": [
     "Aotizhongxin",
     "Changping",
@@ -21,22 +21,22 @@
     "Wanshouxigong"
   ],
   "first_timestamp": "2013-03-01 00:00:00",
-  "last_timestamp": "2016-02-29 23:00:00",
+  "last_timestamp": "2017-02-28 23:00:00",
   "missing_values_per_column": {
     "datetime": 0,
     "station": 0,
-    "pm25": 6372,
-    "pm10": 4615,
-    "so2": 6987,
-    "no2": 9659,
-    "co": 18106,
-    "o3": 10177,
-    "temp": 179,
-    "pres": 180,
-    "dewp": 184,
-    "rain": 176,
-    "wd": 675,
-    "wspm": 178
+    "pm25": 8739,
+    "pm10": 6449,
+    "so2": 9021,
+    "no2": 12116,
+    "co": 20701,
+    "o3": 13277,
+    "temp": 398,
+    "pres": 393,
+    "dewp": 403,
+    "rain": 390,
+    "wd": 1822,
+    "wspm": 318
   },
   "output_file": "data/raw/beijing_air_quality_raw.csv"
 }
