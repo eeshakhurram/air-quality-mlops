@@ -1,0 +1,6 @@
+[
+  {"op": "add", "path": "/spec/template/spec/containers/0/livenessProbe",
+   "value": {"tcpSocket": {"port": 3000}, "initialDelaySeconds": 10, "periodSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 6}},
+  {"op": "add", "path": "/spec/template/spec/containers/0/readinessProbe",
+   "value": {"tcpSocket": {"port": 3000}, "initialDelaySeconds": 5, "periodSeconds": 5, "timeoutSeconds": 2, "failureThreshold": 3}}
+]
