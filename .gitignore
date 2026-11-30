@@ -44,3 +44,4 @@ logs/api/*
 
 # BentoML local store / build output
 bentoml/
+logs/*.jsonl
