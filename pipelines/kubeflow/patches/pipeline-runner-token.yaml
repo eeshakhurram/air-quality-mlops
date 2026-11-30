@@ -1,0 +1,10 @@
+# Argo's agent pod (used by KFP 2.18 drivers) mounts this legacy service-account token secret.
+# Kubernetes no longer creates it automatically, so create it once; the token controller fills it in.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pipeline-runner.service-account-token
+  namespace: kubeflow
+  annotations:
+    kubernetes.io/service-account.name: pipeline-runner
+type: kubernetes.io/service-account-token

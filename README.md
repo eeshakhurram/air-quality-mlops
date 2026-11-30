@@ -14,7 +14,7 @@ Airflow (weekly/drift) ─► Kubeflow (preprocess ─► train×4 + tune ─►
 Flask API ─► Prometheus ─► Grafana     Feast (offline/online)     BentoML     Evidently
 ```
 
-## Quick start (Windows PowerShell, Python 3.11) - full guide: `PROJECT_GUIDE.md`
+## Quick start (Windows PowerShell, Python 3.11) 
 ```powershell
 py -3.11 -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt

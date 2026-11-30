@@ -1,0 +1,17 @@
+[
+  {
+    "run_id": "f1ba65eb9ac34813989e050b28297aed",
+    "run_name": "xgboost",
+    "model_type": "xgboost",
+    "data_sha256_val": "1ea0186fb79f62ff",
+    "val_rmse": 52.67677,
+    "val_mae": 29.7186,
+    "val_r2": 0.59765,
+    "val_alert_precision": 0.66791,
+    "val_alert_recall": 0.77657,
+    "val_alert_f1": 0.71815,
+    "val_alert_rate_true": 0.30733,
+    "training_duration_sec": 2.96,
+    "best_iteration": 114
+  }
+]
