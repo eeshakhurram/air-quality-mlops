@@ -1,0 +1,97 @@
+{
+  "checked_at_utc": "2026-12-01T16:37:49.992243+00:00",
+  "predictions_analysed": 2128,
+  "model_versions_seen": [
+    "2"
+  ],
+  "drift": {
+    "columns": [
+      "pm25",
+      "pm10",
+      "no2",
+      "co",
+      "temp",
+      "dewp",
+      "pres",
+      "wspm"
+    ],
+    "drifted_columns": [
+      "pm25",
+      "pm10",
+      "no2",
+      "co",
+      "temp",
+      "dewp",
+      "wspm"
+    ],
+    "drift_scores": {
+      "pm25": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.552658,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "pm10": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.545543,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "no2": {
+        "method": "Wasserstein distance (normed)",
+        "value": 1.111386,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "co": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.114924,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "temp": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.303769,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "dewp": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.106569,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      "pres": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.080728,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      "wspm": {
+        "method": "Wasserstein distance (normed)",
+        "value": 0.111427,
+        "threshold": 0.1,
+        "drifted": true
+      }
+    },
+    "drift_share": 0.875,
+    "drifted_count": 7,
+    "missing_share_current": 0.0
+  },
+  "performance_with_labels": {
+    "labelled_predictions": 2097,
+    "per_model_version": {
+      "2": {
+        "n": 2097,
+        "mae": 55.491,
+        "rmse": 90.526,
+        "alert_recall": 0.864
+      }
+    }
+  },
+  "retrain_recommended": true,
+  "reasons": [
+    "data drift in ['pm25', 'pm10', 'no2', 'co', 'temp', 'dewp', 'wspm'] (share 0.88)",
+    "model v2 MAE 55.491 > 15.0"
+  ]
+}
