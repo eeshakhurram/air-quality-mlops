@@ -1,6 +1,6 @@
 outs:
-- md5: efa67b2107b1c5af159d36f3cc7b1c0f.dir
-  size: 1169671
+- md5: ac9efdf0d34a96f1c4abaec8ac261d82.dir
+  size: 1169310
   nfiles: 4
   hash: md5
   path: champion
