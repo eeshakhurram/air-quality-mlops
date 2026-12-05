@@ -40,3 +40,11 @@ aws cloudformation delete-stack --stack-name air-quality
 aws cloudformation wait stack-delete-complete --stack-name air-quality
 ```
 Then delete the IAM user `github-deployer` (and its access key), and check Billing -> Free Tier/Bills.
+
+## Deployment record (Phase M)
+- Region: ap-southeast-2 (Sydney); CloudFormation stack `air-quality` (CREATE_COMPLETE).
+- Release 1: commit b17c40d, model v5 (drift-retrained, promoted after the Airflow -> Kubeflow run), approved in the GitHub `production` environment; ECS container HEALTHY.
+- Endpoint: `http://<public-ip>:8000`, shown in each deploy run summary (the IP changes when a new task starts; only allow-listed IPs can connect).
+- Verified: /health 200 (prod), /model-info = v5, /predict 401 without X-API-Key and 200 with it.
+- Alarm test: 15 x 401 within 5 minutes -> air-quality-api-errors OK -> ALARM -> SNS email; returned to OK by itself.
+- Rollback: Actions -> Deploy to AWS -> Run workflow -> image_tag = previous commit SHA (re-uses the existing ECR image, no rebuild).
